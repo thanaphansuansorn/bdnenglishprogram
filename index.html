@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>B.D.N English Program</title>
+  <meta name="description" content="B.D.N English Program: Grade 7 student hub for tasks, class notes, schedule, calendar and grades." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    // Apply saved theme before paint to avoid a flash
+    (function () {
+      var t = localStorage.getItem('bdn.theme');
+      if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <!-- ============ HEADER ============ -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">B</span>
+        <span class="brand-text">B.D.N <strong>English Program</strong></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#tasks" data-i18n="nav.tasks">Tasks</a>
+        <a href="#focus" data-i18n="nav.focus">Focus</a>
+        <a href="#notes" data-i18n="nav.notes">Notes</a>
+        <a href="#schedule" data-i18n="nav.schedule">Schedule</a>
+        <a href="#calendar" data-i18n="nav.calendar">Calendar</a>
+        <a href="#students" data-i18n="nav.students">Students</a>
+      </nav>
+      <div class="topbar-actions">
+        <span class="today" id="today"></span>
+        <button class="icon-btn" id="langToggle" title="English / ไทย" aria-label="Switch language">TH</button>
+        <button class="icon-btn" id="themeToggle" title="Dark / light mode" aria-label="Toggle dark mode">
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuToggle" aria-label="Menu">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- ============ HERO ============ -->
+    <section class="hero card">
+      <div>
+        <p class="eyebrow" data-i18n="hero.eyebrow">Grade 7 · English Program</p>
+        <h1 data-i18n="hero.title">Welcome to your study hub</h1>
+        <p class="muted" data-i18n="hero.sub">Plan your tasks, focus with the timer, keep class notes and check your grades, all in one place. Everything you type saves on this device automatically.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" target="_blank" rel="noopener"
+           href="https://script.google.com/a/macros/bodindechanon.ac.th/s/AKfycbzQvxu19J1Yk8ytcgOZsBjpCrQpcsHbebUCpJQRHUyLm1NhRm_cwz3l-ZBxOKnSolK0Yw/exec">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg>
+          <span data-i18n="hero.grades">Open Grade Tracker</span>
+        </a>
+        <p class="tiny muted" data-i18n="hero.gradesNote">Sign in with your school (bodindechanon.ac.th) Google account.</p>
+        <div class="stats">
+          <div class="stat"><span id="statOpen">0</span><small data-i18n="hero.open">tasks to do</small></div>
+          <div class="stat"><span id="statDone">0</span><small data-i18n="hero.done">completed</small></div>
+          <div class="stat"><span id="statPomo">0</span><small data-i18n="hero.pomos">focus sessions today</small></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <!-- ============ TASKS ============ -->
+      <section class="card span-2" id="tasks">
+        <div class="card-head">
+          <h2><span class="dot dot-blue"></span><span data-i18n="tasks.title">Tasks &amp; Assignments</span></h2>
+          <div class="filters" role="tablist">
+            <button class="chip active" data-filter="all" data-i18n="tasks.all">All</button>
+            <button class="chip" data-filter="open" data-i18n="tasks.open">To do</button>
+            <button class="chip" data-filter="done" data-i18n="tasks.doneF">Done</button>
+          </div>
+        </div>
+        <form class="task-form" id="taskForm" autocomplete="off">
+          <input id="taskTitle" required maxlength="120" data-i18n-ph="tasks.ph" placeholder="What do you need to do?" />
+          <select id="taskSubject" aria-label="Subject"></select>
+          <input id="taskDue" type="date" aria-label="Due date" />
+          <select id="taskPriority" aria-label="Priority">
+            <option value="high" data-i18n="prio.high">High</option>
+            <option value="medium" data-i18n="prio.medium" selected>Medium</option>
+            <option value="low" data-i18n="prio.low">Low</option>
+          </select>
+          <button class="btn btn-primary" type="submit" data-i18n="tasks.add">Add</button>
+        </form>
+        <ul class="task-list" id="taskList"></ul>
+        <p class="empty" id="taskEmpty" data-i18n="tasks.empty">No tasks here. Nice work! 🎉</p>
+      </section>
+
+      <!-- ============ POMODORO ============ -->
+      <section class="card" id="focus">
+        <div class="card-head">
+          <h2><span class="dot dot-red"></span><span data-i18n="pomo.title">Focus Timer</span></h2>
+        </div>
+        <div class="pomo-modes">
+          <button class="chip active" data-mode="focus" data-i18n="pomo.focus">Focus 25</button>
+          <button class="chip" data-mode="break" data-i18n="pomo.break">Break 5</button>
+        </div>
+        <div class="pomo-ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="52"/>
+            <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"/>
+          </svg>
+          <div class="pomo-time">
+            <span id="pomoTime">25:00</span>
+            <small id="pomoLabel" data-i18n="pomo.labelFocus">Time to focus</small>
+          </div>
+        </div>
+        <div class="pomo-controls">
+          <button class="btn btn-primary" id="pomoStart" data-i18n="pomo.start">Start</button>
+          <button class="btn" id="pomoReset" data-i18n="pomo.reset">Reset</button>
+        </div>
+      </section>
+
+      <!-- ============ QUICK NOTES ============ -->
+      <section class="card" id="quick">
+        <div class="card-head">
+          <h2><span class="dot dot-yellow"></span><span data-i18n="quick.title">Quick Notes</span></h2>
+          <span class="saved tiny muted" id="quickSaved"></span>
+        </div>
+        <textarea id="quickNotes" class="scratch" data-i18n-ph="quick.ph" placeholder="Jot down reminders… (saves automatically)"></textarea>
+      </section>
+
+      <!-- ============ CLASS NOTES ============ -->
+      <section class="card span-2" id="notes">
+        <div class="card-head">
+          <h2><span class="dot dot-green"></span><span data-i18n="notes.title">Class Notes</span></h2>
+          <div class="row-gap">
+            <input id="noteSearch" class="search" data-i18n-ph="notes.search" placeholder="Search notes…" />
+            <button class="btn btn-primary" id="noteNew" data-i18n="notes.new">+ New note</button>
+          </div>
+        </div>
+        <div class="notes-grid" id="notesGrid"></div>
+        <p class="empty" id="notesEmpty" data-i18n="notes.empty">No class notes yet. Click “+ New note” to start.</p>
+      </section>
+
+      <!-- ============ SCHEDULE ============ -->
+      <section class="card span-2" id="schedule">
+        <div class="card-head">
+          <h2><span class="dot dot-purple"></span><span data-i18n="sched.title">Class Schedule</span></h2>
+          <button class="btn" id="schedEdit" data-i18n="sched.edit">Edit</button>
+        </div>
+        <form class="sched-form hidden" id="schedForm" autocomplete="off">
+          <select id="schedDay" aria-label="Day"></select>
+          <input id="schedStart" type="time" required aria-label="Start" />
+          <input id="schedEnd" type="time" required aria-label="End" />
+          <select id="schedSubject" aria-label="Subject"></select>
+          <input id="schedRoom" maxlength="30" data-i18n-ph="sched.room" placeholder="Room / teacher" />
+          <button class="btn btn-primary" type="submit" data-i18n="tasks.add">Add</button>
+        </form>
+        <div class="week" id="week"></div>
+      </section>
+
+      <!-- ============ CALENDAR ============ -->
+      <section class="card span-2" id="calendar">
+        <div class="card-head">
+          <h2><span class="dot dot-blue"></span><span data-i18n="cal.title">Google Calendar</span></h2>
+          <div class="row-gap">
+            <a class="btn" href="https://calendar.google.com/" target="_blank" rel="noopener" data-i18n="cal.open">Open Google Calendar ↗</a>
+            <button class="btn" id="calSetup" data-i18n="cal.setup">Set calendar</button>
+          </div>
+        </div>
+        <form class="cal-form hidden" id="calForm">
+          <input id="calUrl" type="url" data-i18n-ph="cal.ph" placeholder="Paste the calendar's embed link (https://calendar.google.com/calendar/embed?src=…)" />
+          <button class="btn btn-primary" type="submit" data-i18n="cal.save">Save</button>
+          <button class="btn" type="button" id="calClear" data-i18n="cal.clear">Remove</button>
+          <p class="tiny muted full" data-i18n="cal.help">In Google Calendar: Settings → choose your class calendar → “Integrate calendar” → copy the “Public URL” or the src link from “Embed code”. The calendar must be shared publicly (or with your school account) to show here.</p>
+        </form>
+        <div class="cal-wrap" id="calWrap"></div>
+      </section>
+
+      <!-- ============ STUDENTS ============ -->
+      <section class="card span-2" id="students">
+        <div class="card-head">
+          <h2><span class="dot dot-pink"></span><span data-i18n="stu.title">Our Class</span></h2>
+          <button class="btn btn-primary" id="stuAdd" data-i18n="stu.add">+ Add student</button>
+        </div>
+        <p class="notice" data-i18n="stu.privacy">🔒 Please only show a student’s photo with permission from the student and their parents. Use nicknames, not full names, on a public site.</p>
+        <div class="gallery" id="gallery"></div>
+      </section>
+    </div>
+
+    <footer class="footer muted tiny">
+      <span>© <span id="year"></span> B.D.N English Program · Bodindecha (Sing Singhaseni) School</span>
+      <span data-i18n="footer.local">Your tasks and notes are saved only in this browser.</span>
+      <span class="row-gap">
+        <button class="link-btn" id="exportBtn" data-i18n="footer.export">Back up data</button>
+        <label class="link-btn"><span data-i18n="footer.import">Restore</span><input type="file" id="importFile" accept="application/json" hidden /></label>
+      </span>
+    </footer>
+  </main>
+
+  <!-- ============ MODALS ============ -->
+  <dialog id="noteDialog" class="modal">
+    <form method="dialog" id="noteForm">
+      <h3 data-i18n="notes.edit">Class note</h3>
+      <div class="row-gap">
+        <select id="noteSubject" aria-label="Subject"></select>
+        <input id="noteDate" type="date" aria-label="Date" />
+      </div>
+      <input id="noteTitle" maxlength="100" data-i18n-ph="notes.titlePh" placeholder="Topic (e.g. Unit 3: Past Simple)" required />
+      <textarea id="noteBody" rows="10" data-i18n-ph="notes.bodyPh" placeholder="Write your notes here…"></textarea>
+      <div class="modal-actions">
+        <button class="btn danger" type="button" id="noteDelete" data-i18n="common.delete">Delete</button>
+        <span class="spacer"></span>
+        <button class="btn" value="cancel" formnovalidate data-i18n="common.cancel">Cancel</button>
+        <button class="btn btn-primary" value="save" data-i18n="common.save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="stuDialog" class="modal">
+    <form method="dialog" id="stuForm">
+      <h3 data-i18n="stu.add">+ Add student</h3>
+      <div class="stu-preview"><img id="stuPreview" alt="" hidden /><span id="stuPreviewInit">?</span></div>
+      <input id="stuNick" maxlength="30" required data-i18n-ph="stu.nick" placeholder="Nickname (e.g. Mild)" />
+      <input id="stuNo" maxlength="10" data-i18n-ph="stu.no" placeholder="Class number (optional)" />
+      <label class="btn file-btn"><span data-i18n="stu.photo">Choose photo</span><input type="file" id="stuPhoto" accept="image/*" hidden /></label>
+      <p class="tiny muted" data-i18n="stu.photoNote">Photos are resized and stored only in this browser.</p>
+      <div class="modal-actions">
+        <span class="spacer"></span>
+        <button class="btn" value="cancel" formnovalidate data-i18n="common.cancel">Cancel</button>
+        <button class="btn btn-primary" value="save" data-i18n="common.save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/students.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
