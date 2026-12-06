@@ -314,6 +314,18 @@
   }
   if (CAL_ID) setupCalendarLinks();
 
+  // Little confetti burst (skipped when the device asks for reduced motion)
+  function confetti(el) {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r = el.getBoundingClientRect(); const colors = ['#b9c255', '#5798d7', '#e08a3f', '#d0659f', '#8a6fd1', '#2fa3a8'];
+    for (let i = 0; i < 28; i++) {
+      const c = document.createElement('span'); c.className = 'confetti';
+      const a = Math.random() * Math.PI * 2; const d = 80 + Math.random() * 140;
+      c.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;background:${colors[i % colors.length]};--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 60}px;--r:${Math.random() * 720 - 360}deg`;
+      document.body.appendChild(c); setTimeout(() => c.remove(), 1500);
+    }
+  }
+
   // ---------- Private message to teacher (stored in the Reports sheet; only admins can read) ----------
   $('#repForm').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -326,7 +338,7 @@
     fetch(ANN_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
       .then((r) => r.json())
       .then((d) => {
-        if (d.ok) { $('#repForm').reset(); status.textContent = t('rep.sent'); }
+        if (d.ok) { $('#repForm').reset(); status.textContent = t('rep.sent'); confetti($('#repSend')); }
         else status.textContent = t(d.error === 'busy' ? 'rep.busy' : 'rep.fail');
       })
       .catch(() => { status.textContent = t('rep.fail'); })

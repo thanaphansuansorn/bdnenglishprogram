@@ -49,11 +49,11 @@ window.BDN_TIMETABLE = {
       9: { name: 'Self-Study' }
     },
     3: { // พุธ Wednesday
-      1: { code: 'ท21102', name: 'ภาษไทย 2', teacher: 'ครูอุบลพิชญ์', room: '335' },
+      1: { code: 'ท21102', name: 'ภาษาไทย 2', teacher: 'ครูอุบลพิชญ์', room: '335' },
       2: { code: 'ค21204', name: 'Additional Maths 2', teacher: 'ครู Alyssa', room: '335' },
       3: { code: 'ค21204', name: 'Additional Maths 2', teacher: 'ครู Alyssa', room: '335' },
       5: { code: 'พ21104', name: 'พลศึกษา', teacher: 'ครูศรุตยา', room: 'ไม่ระบุ' },
-      6: { code: 'ส21203', name: 'การป้องกันกาทุจริต', teacher: 'ครูปองภพ', room: '335' },
+      6: { code: 'ส21203', name: 'การป้องกันการทุจริต', teacher: 'ครูปองภพ', room: '335' },
       7: { code: 'ส21103', name: 'Social studies2', teacher: 'ครู Finelareign', room: '335' },
       8: { name: 'Morals M.1' },
       9: { name: 'Club' }
@@ -69,8 +69,8 @@ window.BDN_TIMETABLE = {
       9: { name: 'Self-Study' }
     },
     5: { // ศุกร์ Friday
-      1: { code: 'ท21102', name: 'ภาษไทย 2', teacher: 'ครูอุบลพิชญ์', room: '335' },
-      2: { code: 'ท21102', name: 'ภาษไทย 2', teacher: 'ครูอุบลพิชญ์', room: '335' },
+      1: { code: 'ท21102', name: 'ภาษาไทย 2', teacher: 'ครูอุบลพิชญ์', room: '335' },
+      2: { code: 'ท21102', name: 'ภาษาไทย 2', teacher: 'ครูอุบลพิชญ์', room: '335' },
       3: { code: 'อ21102', name: 'English 2', teacher: 'ครู Finelareign', room: '335' },
       5: { code: 'ส21103', name: 'Social studies 2', teacher: 'ครู Finelareign', room: '335' },
       6: { code: 'พ21103', name: 'Health 2', teacher: 'ครู Esthephanie', room: '335' },
