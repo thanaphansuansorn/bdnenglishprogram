@@ -412,3 +412,7 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible, .chip:focus-visib
   .tt-scroll { display: none; }
   .tt-days { display: block; }
 }
+
+/* ===== EP logo ===== */
+.brand-logo { height: 40px; width: auto; display: block; flex: none; }
+[data-theme="dark"] .brand-logo { filter: drop-shadow(0 0 1px rgba(255, 255, 255, .85)) drop-shadow(0 0 4px rgba(255, 255, 255, .25)); }
