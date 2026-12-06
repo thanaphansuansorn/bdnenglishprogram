@@ -37,14 +37,15 @@
   // ---------- i18n ----------
   const I18N = {
     en: {
-      'nav.tasks': 'Announcement', 'nav.focus': 'Focus', 'nav.notes': 'Notes', 'nav.schedule': 'Schedule', 'nav.calendar': 'Calendar', 'nav.students': 'Students',
+      'nav.ann': 'Announcement', 'nav.focus': 'Focus', 'nav.notes': 'Notes', 'nav.schedule': 'Schedule', 'nav.calendar': 'Calendar', 'nav.students': 'Students',
       'hero.eyebrow': 'Grade 7 · English Program', 'hero.title': 'Welcome to your study hub',
-      'hero.sub': 'Plan your tasks, focus with the timer, keep class notes and check your grades, all in one place. Everything you type saves on this device automatically.',
+      'hero.sub': 'Read class announcements, focus with the timer, keep class notes and check your grades, all in one place. Everything you type saves on this device automatically.',
       'hero.grades': 'Open Grade Tracker', 'hero.gradesNote': 'Sign in with your school (bodindechanon.ac.th) Google account.',
-      'hero.open': 'tasks to do', 'hero.done': 'completed', 'hero.pomos': 'focus sessions today',
-      'tasks.title': 'Announcement', 'tasks.all': 'All', 'tasks.open': 'To do', 'tasks.doneF': 'Done',
-      'tasks.ph': 'What do you need to do?', 'tasks.add': 'Add', 'tasks.empty': 'No tasks here. Nice work! 🎉',
-      'tasks.due': 'Due', 'tasks.today': 'Today', 'tasks.tomorrow': 'Tomorrow', 'tasks.late': 'Overdue', 'tasks.nodue': 'No due date',
+      'hero.ann': 'announcements', 'hero.pinned': 'pinned', 'hero.pomos': 'focus sessions today',
+      'ann.title': 'Announcement', 'ann.refresh': 'Refresh', 'ann.empty': 'No announcements right now.',
+      'ann.notSetup': 'Announcements from teachers will show here once the teacher connects the announcement sheet.',
+      'ann.offline': 'Could not reach the announcement board. Showing the last saved copy.', 'ann.loading': 'Loading announcements…',
+      'ann.important': 'Important', 'ann.pinned': 'Pinned', 'ann.posted': 'Posted', 'ann.event': 'Date', 'common.add': 'Add',
       'prio.high': 'High', 'prio.medium': 'Medium', 'prio.low': 'Low',
       'pomo.title': 'Focus Timer', 'pomo.focus': 'Focus 25', 'pomo.break': 'Break 5', 'pomo.start': 'Start', 'pomo.pause': 'Pause', 'pomo.resume': 'Resume', 'pomo.reset': 'Reset',
       'pomo.labelFocus': 'Time to focus', 'pomo.labelBreak': 'Take a break', 'pomo.doneFocus': 'Great focus! Time for a 5-minute break.', 'pomo.doneBreak': 'Break over. Ready to focus again?',
@@ -61,20 +62,21 @@
       'stu.photoNote': 'Photos are resized and stored only in this browser.', 'stu.placeholder': 'Sample', 'stu.local': 'This device', 'stu.noLabel': 'No.',
       'stu.privacy': '🔒 Please only show a student’s photo with permission from the student and their parents. Use nicknames, not full names, on a public site.',
       'common.delete': 'Delete', 'common.cancel': 'Cancel', 'common.save': 'Save', 'common.confirmDel': 'Delete this?',
-      'footer.local': 'Your tasks and notes are saved only in this browser.', 'footer.export': 'Back up data', 'footer.import': 'Restore',
+      'footer.local': 'Your notes are saved only in this browser.', 'footer.admin': 'Teacher login', 'footer.export': 'Back up data', 'footer.import': 'Restore',
       'io.done': 'Backup downloaded', 'io.restored': 'Data restored', 'io.bad': 'That file is not a valid backup',
       'err.storage': 'Storage is full. Try a smaller photo or delete some items.',
       'days': ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
     },
     th: {
-      'nav.tasks': 'ประกาศ', 'nav.focus': 'จับเวลา', 'nav.notes': 'สมุดโน้ต', 'nav.schedule': 'ตารางเรียน', 'nav.calendar': 'ปฏิทิน', 'nav.students': 'เพื่อนในห้อง',
+      'nav.ann': 'ประกาศ', 'nav.focus': 'จับเวลา', 'nav.notes': 'สมุดโน้ต', 'nav.schedule': 'ตารางเรียน', 'nav.calendar': 'ปฏิทิน', 'nav.students': 'เพื่อนในห้อง',
       'hero.eyebrow': 'มัธยมศึกษาปีที่ 1 · English Program', 'hero.title': 'ยินดีต้อนรับสู่พื้นที่การเรียนของคุณ',
-      'hero.sub': 'วางแผนงาน จับเวลาอ่านหนังสือ จดโน้ตในห้องเรียน และดูคะแนนได้ในที่เดียว ทุกอย่างที่พิมพ์จะบันทึกในเครื่องนี้อัตโนมัติ',
+      'hero.sub': 'อ่านประกาศของห้อง จับเวลาอ่านหนังสือ จดโน้ตในห้องเรียน และดูคะแนนได้ในที่เดียว ทุกอย่างที่พิมพ์จะบันทึกในเครื่องนี้อัตโนมัติ',
       'hero.grades': 'เปิดระบบติดตามคะแนน', 'hero.gradesNote': 'เข้าสู่ระบบด้วยบัญชี Google ของโรงเรียน (bodindechanon.ac.th)',
-      'hero.open': 'งานที่ต้องทำ', 'hero.done': 'ทำเสร็จแล้ว', 'hero.pomos': 'รอบโฟกัสวันนี้',
-      'tasks.title': 'ประกาศ', 'tasks.all': 'ทั้งหมด', 'tasks.open': 'ยังไม่เสร็จ', 'tasks.doneF': 'เสร็จแล้ว',
-      'tasks.ph': 'ต้องทำอะไรบ้าง?', 'tasks.add': 'เพิ่ม', 'tasks.empty': 'ไม่มีงานค้าง เก่งมาก! 🎉',
-      'tasks.due': 'ส่ง', 'tasks.today': 'วันนี้', 'tasks.tomorrow': 'พรุ่งนี้', 'tasks.late': 'เลยกำหนด', 'tasks.nodue': 'ไม่มีกำหนดส่ง',
+      'hero.ann': 'ประกาศ', 'hero.pinned': 'ปักหมุด', 'hero.pomos': 'รอบโฟกัสวันนี้',
+      'ann.title': 'ประกาศ', 'ann.refresh': 'รีเฟรช', 'ann.empty': 'ยังไม่มีประกาศในตอนนี้',
+      'ann.notSetup': 'ประกาศจากคุณครูจะแสดงที่นี่ เมื่อคุณครูเชื่อมต่อชีตประกาศแล้ว',
+      'ann.offline': 'เชื่อมต่อกระดานประกาศไม่ได้ กำลังแสดงข้อมูลที่บันทึกไว้ล่าสุด', 'ann.loading': 'กำลังโหลดประกาศ…',
+      'ann.important': 'สำคัญ', 'ann.pinned': 'ปักหมุด', 'ann.posted': 'ประกาศเมื่อ', 'ann.event': 'วันที่', 'common.add': 'เพิ่ม',
       'prio.high': 'ด่วนมาก', 'prio.medium': 'ปานกลาง', 'prio.low': 'ไม่ด่วน',
       'pomo.title': 'จับเวลาโฟกัส', 'pomo.focus': 'โฟกัส 25', 'pomo.break': 'พัก 5', 'pomo.start': 'เริ่ม', 'pomo.pause': 'หยุดชั่วคราว', 'pomo.resume': 'ทำต่อ', 'pomo.reset': 'เริ่มใหม่',
       'pomo.labelFocus': 'ได้เวลาโฟกัส', 'pomo.labelBreak': 'พักสักครู่', 'pomo.doneFocus': 'เยี่ยมมาก! พัก 5 นาทีกัน', 'pomo.doneBreak': 'หมดเวลาพัก พร้อมโฟกัสต่อหรือยัง?',
@@ -91,7 +93,7 @@
       'stu.photoNote': 'รูปจะถูกย่อขนาดและเก็บไว้ในเบราว์เซอร์นี้เท่านั้น', 'stu.placeholder': 'ตัวอย่าง', 'stu.local': 'เครื่องนี้', 'stu.noLabel': 'เลขที่',
       'stu.privacy': '🔒 แสดงรูปนักเรียนเฉพาะเมื่อได้รับอนุญาตจากนักเรียนและผู้ปกครองแล้วเท่านั้น และใช้ชื่อเล่นแทนชื่อจริงบนเว็บสาธารณะ',
       'common.delete': 'ลบ', 'common.cancel': 'ยกเลิก', 'common.save': 'บันทึก', 'common.confirmDel': 'ต้องการลบใช่ไหม?',
-      'footer.local': 'งานและโน้ตของคุณบันทึกไว้ในเบราว์เซอร์นี้เท่านั้น', 'footer.export': 'สำรองข้อมูล', 'footer.import': 'กู้คืน',
+      'footer.local': 'โน้ตของคุณบันทึกไว้ในเบราว์เซอร์นี้เท่านั้น', 'footer.admin': 'สำหรับคุณครู', 'footer.export': 'สำรองข้อมูล', 'footer.import': 'กู้คืน',
       'io.done': 'ดาวน์โหลดไฟล์สำรองแล้ว', 'io.restored': 'กู้คืนข้อมูลแล้ว', 'io.bad': 'ไฟล์นี้ไม่ใช่ไฟล์สำรองที่ถูกต้อง',
       'err.storage': 'พื้นที่เก็บข้อมูลเต็ม ลองใช้รูปที่เล็กลงหรือลบบางรายการ',
       'days': ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์']
@@ -107,7 +109,7 @@
     $('#langToggle').textContent = lang === 'en' ? 'TH' : 'EN';
     fillSubjectSelects();
     fillDaySelect();
-    renderDate(); renderTasks(); renderNotes(); renderSchedule(); renderCalendar(); renderGallery(); renderPomo();
+    renderDate(); renderAnnouncements(); renderNotes(); renderSchedule(); renderCalendar(); renderGallery(); renderPomo();
   }
   $('#langToggle').addEventListener('click', () => { lang = lang === 'en' ? 'th' : 'en'; save('lang', lang); applyLang(); });
 
@@ -134,7 +136,7 @@
   $('#year').textContent = new Date().getFullYear();
 
   function fillSubjectSelects() {
-    ['#taskSubject', '#noteSubject', '#schedSubject'].forEach((sel) => {
+    ['#noteSubject', '#schedSubject'].forEach((sel) => {
       const el = $(sel); const cur = el.value;
       el.innerHTML = SUBJECTS.map((s) => `<option value="${s.id}">${esc(s[lang])}</option>`).join('');
       if (cur) el.value = cur;
@@ -146,69 +148,58 @@
     el.value = cur;
   }
 
-  // ---------- Tasks ----------
-  let tasks = load('tasks', []);
-  let taskFilter = 'all';
-  const PRIO_ORDER = { high: 0, medium: 1, low: 2 };
+  // ---------- Announcements (posted by teachers on admin.html, read-only here) ----------
+  const ANN_API = ((window.BDN_CONFIG || {}).announcementsApi || '').trim();
+  let announcements = load('annCache', []);
+  let annState = ANN_API ? 'loading' : 'notSetup';
 
-  function dueLabel(due) {
-    if (!due) return { text: t('tasks.nodue'), late: false };
-    const today = todayISO();
-    const tm = new Date(); tm.setDate(tm.getDate() + 1); tm.setMinutes(tm.getMinutes() - tm.getTimezoneOffset());
-    if (due < today) return { text: t('tasks.late') + ' · ' + fmtDate(due), late: true };
-    if (due === today) return { text: t('tasks.due') + ' ' + t('tasks.today'), late: false };
-    if (due === tm.toISOString().slice(0, 10)) return { text: t('tasks.due') + ' ' + t('tasks.tomorrow'), late: false };
-    return { text: t('tasks.due') + ' ' + fmtDate(due), late: false };
-  }
   function fmtDate(iso) {
     const [y, m, d] = iso.split('-').map(Number);
     return new Date(y, m - 1, d).toLocaleDateString(lang === 'th' ? 'th-TH' : 'en-GB', { day: 'numeric', month: 'short' });
   }
-
-  function renderTasks() {
-    const list = $('#taskList');
-    const shown = tasks
-      .filter((x) => taskFilter === 'all' || (taskFilter === 'done' ? x.done : !x.done))
-      .sort((a, b) => (a.done - b.done) || ((a.due || '9999') < (b.due || '9999') ? -1 : (a.due || '9999') > (b.due || '9999') ? 1 : 0) || (PRIO_ORDER[a.priority] - PRIO_ORDER[b.priority]));
-    list.innerHTML = shown.map((x) => {
-      const s = subj(x.subject); const d = dueLabel(x.due);
-      return `<li class="task ${x.done ? 'done' : ''}" data-id="${x.id}">
-        <input type="checkbox" ${x.done ? 'checked' : ''} aria-label="Done" />
-        <div class="task-body">
-          <span class="task-title">${esc(x.title)}</span>
-          <span class="task-meta">
-            <span class="tag" style="--c:${s.c}">${esc(s[lang])}</span>
-            <span class="tag prio-${x.priority}">${t('prio.' + x.priority)}</span>
-            <span class="${d.late && !x.done ? 'due-late' : ''}">${d.text}</span>
-          </span>
-        </div>
-        <button class="del-btn" title="${t('common.delete')}" aria-label="${t('common.delete')}">✕</button>
-      </li>`;
-    }).join('');
-    $('#taskEmpty').style.display = shown.length ? 'none' : 'block';
-    $('#statOpen').textContent = tasks.filter((x) => !x.done).length;
-    $('#statDone').textContent = tasks.filter((x) => x.done).length;
+  function fmtDateTime(iso) {
+    const d = new Date(iso); if (isNaN(d)) return '';
+    return d.toLocaleDateString(lang === 'th' ? 'th-TH' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   }
-  $('#taskForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const title = $('#taskTitle').value.trim(); if (!title) return;
-    tasks.push({ id: uid(), title, subject: $('#taskSubject').value, due: $('#taskDue').value, priority: $('#taskPriority').value, done: false, created: Date.now() });
-    save('tasks', tasks); $('#taskTitle').value = ''; $('#taskDue').value = ''; renderTasks(); $('#taskTitle').focus();
-  });
-  $('#taskList').addEventListener('click', (e) => {
-    const li = e.target.closest('.task'); if (!li) return;
-    const id = li.dataset.id;
-    if (e.target.matches('input[type="checkbox"]')) {
-      const x = tasks.find((x) => x.id === id); x.done = e.target.checked; save('tasks', tasks); renderTasks();
-    } else if (e.target.closest('.del-btn')) {
-      li.style.opacity = '0';
-      setTimeout(() => { tasks = tasks.filter((x) => x.id !== id); save('tasks', tasks); renderTasks(); }, 150);
-    }
-  });
-  $$('.filters .chip').forEach((b) => b.addEventListener('click', () => {
-    $$('.filters .chip').forEach((c) => c.classList.remove('active')); b.classList.add('active');
-    taskFilter = b.dataset.filter; renderTasks();
-  }));
+  // Escape first, then turn plain URLs into links and line breaks into <br>.
+  function richText(s) {
+    return esc(s).replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"]/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`).replace(/\n/g, '<br>');
+  }
+  function renderAnnouncements() {
+    const list = $('#annList'); const empty = $('#annEmpty');
+    list.innerHTML = announcements.map((a) => `<li class="ann ${a.pinned ? 'pinned' : ''} ${a.priority === 'important' ? 'important' : ''}">
+        <div class="ann-head">
+          <span class="ann-title">${a.pinned ? '📌 ' : ''}${esc(a.title)}</span>
+          ${a.priority === 'important' ? `<span class="tag prio-high">${t('ann.important')}</span>` : ''}
+        </div>
+        ${a.body ? `<div class="ann-body">${richText(a.body)}</div>` : ''}
+        <div class="task-meta">
+          ${a.eventDate ? `<span class="tag" style="--c:var(--blue)">📅 ${t('ann.event')} ${fmtDate(a.eventDate)}</span>` : ''}
+          <span>${t('ann.posted')} ${fmtDateTime(a.created)}</span>
+        </div>
+      </li>`).join('');
+    let msg = '';
+    if (annState === 'notSetup') msg = t('ann.notSetup');
+    else if (annState === 'loading' && !announcements.length) msg = t('ann.loading');
+    else if (annState === 'offline') msg = t('ann.offline');
+    else if (!announcements.length) msg = t('ann.empty');
+    empty.textContent = msg; empty.style.display = msg ? 'block' : 'none';
+    $('#statAnn').textContent = announcements.length;
+    $('#statPinned').textContent = announcements.filter((a) => a.pinned).length;
+  }
+  function fetchAnnouncements() {
+    if (!ANN_API) return;
+    fetch(ANN_API + (ANN_API.includes('?') ? '&' : '?') + 'action=list')
+      .then((r) => r.json())
+      .then((d) => {
+        if (!d.ok) throw new Error(d.error);
+        announcements = d.items || []; save('annCache', announcements); annState = 'ok'; renderAnnouncements();
+      })
+      .catch(() => { annState = 'offline'; renderAnnouncements(); });
+  }
+  $('#annRefresh').addEventListener('click', fetchAnnouncements);
+  fetchAnnouncements();
+  setInterval(fetchAnnouncements, 5 * 60 * 1000);
 
   // ---------- Pomodoro ----------
   const DUR = { focus: 25 * 60, break: 5 * 60 };
@@ -458,7 +449,7 @@
   }
 
   // ---------- Backup / restore ----------
-  const BACKUP_KEYS = ['tasks', 'notes', 'schedule', 'quick', 'calendar', 'students', 'lang'];
+  const BACKUP_KEYS = ['notes', 'schedule', 'quick', 'calendar', 'students', 'lang'];
   $('#exportBtn').addEventListener('click', () => {
     const data = { app: 'bdn-english-program', version: 1, exported: new Date().toISOString() };
     BACKUP_KEYS.forEach((k) => { data[k] = load(k, null); });
@@ -478,6 +469,5 @@
   });
 
   // ---------- Init ----------
-  $('#taskDue').min = '';
   applyLang();
 })();

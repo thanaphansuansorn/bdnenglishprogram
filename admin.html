@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Teacher Admin · B.D.N English Program</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    (function () {
+      var t = localStorage.getItem('bdn.theme');
+      if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">B</span>
+        <span class="brand-text">B.D.N <strong>Teacher Admin</strong></span>
+      </a>
+      <div class="topbar-actions">
+        <a class="btn" href="index.html">View site</a>
+        <button class="btn hidden" id="signOut">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-wrap">
+    <!-- Not configured -->
+    <section class="card hidden" id="notConfigured">
+      <h2>Announcements are not connected yet</h2>
+      <p class="muted">Open <code>js/config.js</code> in the repository and paste your Google Apps Script web app URL into <code>announcementsApi</code>. The setup steps are in the README under “Teacher announcements”.</p>
+    </section>
+
+    <!-- Sign in -->
+    <section class="card admin-login hidden" id="login">
+      <h2>Teacher sign in</h2>
+      <p class="muted tiny">Enter the teacher passcode to post and manage announcements.</p>
+      <form id="loginForm" class="admin-login" style="margin:0">
+        <input id="passcode" type="password" autocomplete="current-password" placeholder="Passcode" required />
+        <button class="btn btn-primary" type="submit" id="loginBtn">Sign in</button>
+        <p class="error-text" id="loginError"></p>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+    <div class="hidden" id="dashboard">
+      <section class="card">
+        <div class="card-head"><h2><span class="dot dot-blue"></span>Dashboard</h2><button class="btn" id="reload">Refresh</button></div>
+        <div class="stats admin-stats">
+          <div class="stat"><span id="sTotal">0</span><small>announcements</small></div>
+          <div class="stat"><span id="sPinned">0</span><small>pinned</small></div>
+          <div class="stat"><span id="sImportant">0</span><small>important</small></div>
+          <div class="stat"><span id="sWeek">0</span><small>posted in the last 7 days</small></div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:18px">
+        <div class="card-head"><h2><span class="dot dot-yellow"></span><span id="formTitle">New announcement</span></h2></div>
+        <form class="admin-form" id="annForm" autocomplete="off">
+          <input class="full" id="fTitle" maxlength="140" placeholder="Title (e.g. Field trip on Friday)" required />
+          <textarea class="full" id="fBody" rows="6" maxlength="4000" placeholder="Details for students and parents. Links are clickable."></textarea>
+          <label class="tiny muted">Date (optional)<input id="fDate" type="date" /></label>
+          <label class="tiny muted">Priority
+            <select id="fPriority"><option value="normal">Normal</option><option value="important">Important</option></select>
+          </label>
+          <label class="check full"><input type="checkbox" id="fPinned" /> Pin to the top</label>
+          <div class="full row-gap">
+            <button class="btn btn-primary" type="submit" id="saveBtn">Post announcement</button>
+            <button class="btn hidden" type="button" id="cancelEdit">Cancel edit</button>
+          </div>
+          <p class="error-text full" id="formError"></p>
+        </form>
+      </section>
+
+      <section class="card" style="margin-top:18px">
+        <div class="card-head"><h2><span class="dot dot-green"></span>All announcements</h2></div>
+        <ul class="ann-list" id="adminList"></ul>
+        <p class="empty" id="adminEmpty">No announcements yet. Post the first one above.</p>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
