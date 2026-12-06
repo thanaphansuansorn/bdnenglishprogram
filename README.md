@@ -3,9 +3,14 @@
 A single-page student hub for Grade 7 English Program students and parents (English / ไทย).
 
 ## Run it
-Open `index.html` in any browser. Notes, schedule, quick notes and the calendar link
-save automatically in that browser's LocalStorage.
-Announcements come from teachers (see "Teacher announcements" below) and are the same for everyone.
+The public site is read-only. Students and parents can:
+1. read teacher announcements,
+2. view the class Google Calendar and add it to their own calendar (Google, iPhone/Mac, or a .ics download),
+3. send a private message to the teacher (topic, message, optional nickname; nothing else is collected),
+plus use the focus timer and open the Grade Tracker.
+
+Everything is managed by teachers on `admin.html` (announcements, private messages) or in the repo
+(`js/config.js` for the calendar, `js/teachers.js` for the teacher list).
 Use **Back up data / Restore** in the footer to move data to another device.
 
 ## Files
@@ -27,7 +32,7 @@ Use **Back up data / Restore** in the footer to move data to another device.
 
 ## Teacher announcements (one-time setup)
 Announcements are stored in a Google Sheet and served by a small Google Apps Script web app.
-Students and parents can only read them. Teachers post from `admin.html` with a passcode.
+Students and parents can only read announcements and send private messages. Teachers sign in to `admin.html` with a passcode to post announcements and read messages (Reports sheet).
 
 1. Create a new Google Sheet (e.g. "BDN Announcements"). Use an account that can share a web app with
    **Anyone**. If your school account doesn't offer "Anyone" in step 5, use a personal Gmail account.
@@ -41,13 +46,12 @@ Students and parents can only read them. Teachers post from `admin.html` with a 
 7. Open `https://thanaphansuansorn.github.io/bdnenglishprogram/admin.html`, sign in with the passcode, and post.
 
 To change the passcode, edit the `ADMIN_PASSCODE` script property (no redeploy needed).
-If you change `Code.gs` later, use **Deploy → Manage deployments → Edit → Version: New version** so the URL stays the same.
+If you change `Code.gs` later (paste the new version over the old one, then run `setup` again), use **Deploy → Manage deployments → Edit → Version: New version** so the URL stays the same.
 After 10 wrong passcode tries, sign-in is locked for 10 minutes.
 
-## Show your class Google Calendar
-Google Calendar → Settings → your class calendar → "Integrate calendar" → copy the Public URL
-(or the `src` link in the embed code) → on the site click **Set calendar** and paste it.
-The calendar must be shared publicly, or viewers must be signed in to an account that can see it.
+## Class Google Calendar
+Set `calendarId` in `js/config.js` (Google Calendar → Settings → the calendar → "Integrate calendar" → Calendar ID).
+Turn on **Make available to public** in that calendar's access permissions so everyone can see it and add it.
 
 ## Deploy on GitHub Pages
 The site is published from the `main` branch, root folder. Every push to `main` updates the live site within a minute or two.

@@ -8,8 +8,12 @@
  *   4. Deploy → New deployment → Web app. Execute as: Me. Who has access: Anyone. Copy the /exec URL.
  *   5. Paste that URL into js/config.js (announcementsApi).
  *
- * Students and parents can only READ. Every change needs the passcode, which lives only in
- * Script properties (never in the public website code).
+ * Students and parents can only READ announcements and SEND a private message (report).
+ * Reading reports and every change need the passcode, which lives only in Script properties
+ * (never in the public website code).
+ *
+ * After changing this file: Deploy → Manage deployments → pencil (Edit) → Version: New version → Deploy.
+ * That keeps the same /exec URL.
  */
 
 var SHEET_NAME = 'Announcements';
@@ -18,10 +22,21 @@ var MAX_TITLE = 140;
 var MAX_BODY = 4000;
 var CACHE_KEY = 'announcements_v1';
 
+var REPORT_SHEET = 'Reports';
+var REPORT_HEADERS = ['id', 'created', 'category', 'nickname', 'message', 'status'];
+var REPORT_CATEGORIES = ['class', 'friend', 'school', 'site', 'other'];
+var MAX_REPORT = 1000;
+var MAX_NICK = 30;
+var REPORT_LIMIT = 30;          // at most 30 messages from everyone together…
+var REPORT_WINDOW_SEC = 600;    // …per 10 minutes (simple spam guard)
+
 function setup() {
   var sheet = getSheet_();
   sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
   sheet.setFrozenRows(1);
+  var rs = getReportSheet_();
+  rs.getRange(1, 1, 1, REPORT_HEADERS.length).setValues([REPORT_HEADERS]).setFontWeight('bold');
+  rs.setFrozenRows(1);
   if (!PropertiesService.getScriptProperties().getProperty('ADMIN_PASSCODE')) {
     throw new Error('Add ADMIN_PASSCODE in Project Settings → Script properties, then run setup again.');
   }
@@ -40,6 +55,9 @@ function doPost(e) {
   var req;
   try { req = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad_request' }); }
 
+  // Public: anyone can SEND a private message. Nobody can read them without the passcode.
+  if (req.action === 'report') return json_(submitReport_(req));
+
   if (isLockedOut_()) return json_({ ok: false, error: 'too_many_attempts' });
   if (!checkPasscode_(req.passcode)) { recordFailure_(); return json_({ ok: false, error: 'wrong_passcode' }); }
 
@@ -52,6 +70,9 @@ function doPost(e) {
       case 'create': return json_({ ok: true, item: create_(req.item || {}) });
       case 'update': return json_({ ok: true, item: update_(req.id, req.item || {}) });
       case 'delete': remove_(req.id); return json_({ ok: true });
+      case 'reports':      return json_({ ok: true, items: listReports_() });
+      case 'markReport':   markReport_(req.id, req.status); return json_({ ok: true });
+      case 'deleteReport': deleteReport_(req.id); return json_({ ok: true });
       default:       return json_({ ok: false, error: 'unknown_action' });
     }
   } catch (err) {
@@ -143,6 +164,62 @@ function findRow_(id) {
   for (var i = 0; i < ids.length; i++) if (String(ids[i][0]) === String(id)) return i + 2;
   throw new Error('not_found');
 }
+
+// ---------- Reports (private messages to teachers) ----------
+function getReportSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(REPORT_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(REPORT_SHEET);
+    sh.getRange(1, 1, 1, REPORT_HEADERS.length).setValues([REPORT_HEADERS]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function submitReport_(req) {
+  // Honeypot: a hidden field real people never fill in.
+  if (req.website) return { ok: true };
+  var message = String(req.message || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, MAX_REPORT);
+  if (message.length < 5) return { ok: false, error: 'too_short' };
+  var nickname = String(req.nickname || '').replace(/[\r\n\t]/g, ' ').trim().slice(0, MAX_NICK);
+  var category = REPORT_CATEGORIES.indexOf(req.category) >= 0 ? req.category : 'other';
+
+  var cache = CacheService.getScriptCache();
+  var count = Number(cache.get('report_count') || 0);
+  if (count >= REPORT_LIMIT) return { ok: false, error: 'busy' };
+  cache.put('report_count', String(count + 1), REPORT_WINDOW_SEC);
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    getReportSheet_().appendRow([Utilities.getUuid().slice(0, 8), new Date().toISOString(), category, safe_(nickname), safe_(message), 'new']);
+  } finally { lock.releaseLock(); }
+  return { ok: true };
+}
+
+function listReports_() {
+  var sh = getReportSheet_();
+  var last = sh.getLastRow();
+  if (last < 2) return [];
+  return sh.getRange(2, 1, last - 1, REPORT_HEADERS.length).getValues()
+    .filter(function (r) { return r[0]; })
+    .map(function (r) {
+      return { id: String(r[0]), created: toIso_(r[1]), category: String(r[2]), nickname: String(r[3]), message: String(r[4]), status: r[5] === 'read' ? 'read' : 'new' };
+    })
+    .reverse();
+}
+
+function findReportRow_(id) {
+  var sh = getReportSheet_();
+  var last = sh.getLastRow();
+  if (last < 2 || !id) throw new Error('not_found');
+  var ids = sh.getRange(2, 1, last - 1, 1).getValues();
+  for (var i = 0; i < ids.length; i++) if (String(ids[i][0]) === String(id)) return i + 2;
+  throw new Error('not_found');
+}
+function markReport_(id, status) { getReportSheet_().getRange(findReportRow_(id), 6).setValue(status === 'read' ? 'read' : 'new'); }
+function deleteReport_(id) { getReportSheet_().deleteRow(findReportRow_(id)); }
 
 // ---------- Passcode + brute-force guard ----------
 function checkPasscode_(given) {

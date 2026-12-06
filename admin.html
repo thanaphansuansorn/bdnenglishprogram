@@ -58,7 +58,21 @@
           <div class="stat"><span id="sPinned">0</span><small>pinned</small></div>
           <div class="stat"><span id="sImportant">0</span><small>important</small></div>
           <div class="stat"><span id="sWeek">0</span><small>posted in the last 7 days</small></div>
+          <div class="stat"><span id="sNewRep">0</span><small>new private messages</small></div>
         </div>
+      </section>
+
+      <section class="card" style="margin-top:18px" id="reports">
+        <div class="card-head">
+          <h2><span class="dot dot-purple"></span>Private messages from students</h2>
+          <div class="filters">
+            <button class="chip active" data-rf="new">New</button>
+            <button class="chip" data-rf="all">All</button>
+          </div>
+        </div>
+        <p class="notice">🔒 Only signed-in teachers can see these. Students may write anonymously. If a message suggests a student is unsafe, follow the school's safeguarding procedure.</p>
+        <ul class="ann-list" id="repList"></ul>
+        <p class="empty" id="repEmpty">No messages.</p>
       </section>
 
       <section class="card" style="margin-top:18px">

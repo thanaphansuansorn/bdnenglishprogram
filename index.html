@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>B.D.N English Program</title>
-  <meta name="description" content="B.D.N English Program: Grade 7 student hub for announcements, class notes, schedule, calendar, teachers and grades." />
+  <meta name="description" content="B.D.N English Program: Grade 7 student hub for announcements, the class calendar, messages to teachers and grades." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -28,10 +28,9 @@
       </a>
       <nav class="nav" id="nav">
         <a href="#announcements" data-i18n="nav.ann">Announcement</a>
-        <a href="#focus" data-i18n="nav.focus">Focus</a>
-        <a href="#notes" data-i18n="nav.notes">Notes</a>
-        <a href="#schedule" data-i18n="nav.schedule">Schedule</a>
         <a href="#calendar" data-i18n="nav.calendar">Calendar</a>
+        <a href="#report" data-i18n="nav.report">Report</a>
+        <a href="#focus" data-i18n="nav.focus">Focus</a>
         <a href="#teachers" data-i18n="nav.teachers">Teachers</a>
       </nav>
       <div class="topbar-actions">
@@ -54,7 +53,7 @@
       <div>
         <p class="eyebrow" data-i18n="hero.eyebrow">Grade 7 · English Program</p>
         <h1 data-i18n="hero.title">Welcome to your study hub</h1>
-        <p class="muted" data-i18n="hero.sub">Read class announcements, focus with the timer, keep class notes and check your grades, all in one place. Everything you type saves on this device automatically.</p>
+        <p class="muted" data-i18n="hero.sub">Read class announcements, check the class calendar, send a private message to your teacher and check your grades, all in one place.</p>
       </div>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" target="_blank" rel="noopener"
@@ -82,6 +81,23 @@
         <p class="empty" id="annEmpty" data-i18n="ann.empty">No announcements right now.</p>
       </section>
 
+      <!-- ============ CALENDAR ============ -->
+      <section class="card span-2" id="calendar">
+        <div class="card-head">
+          <h2><span class="dot dot-blue"></span><span data-i18n="cal.title">Class Calendar</span></h2>
+          <div class="row-gap">
+            <a class="btn btn-primary" id="calAdd" target="_blank" rel="noopener" data-i18n="cal.add">+ Add to my Google Calendar</a>
+            <a class="btn" id="calOpen" target="_blank" rel="noopener" data-i18n="cal.open">Open in Google Calendar ↗</a>
+          </div>
+        </div>
+        <div class="cal-wrap" id="calWrap"></div>
+        <p class="tiny muted cal-export">
+          <a id="calWebcal" data-i18n="cal.subscribe">Subscribe on iPhone / Mac</a> ·
+          <a id="calIcs" data-i18n="cal.ics">Download .ics (Apple / Outlook)</a> ·
+          <span data-i18n="cal.help">Adding the calendar keeps it up to date automatically. The .ics file is a one-time copy.</span>
+        </p>
+      </section>
+
       <!-- ============ POMODORO ============ -->
       <section class="card" id="focus">
         <div class="card-head">
@@ -107,61 +123,26 @@
         </div>
       </section>
 
-      <!-- ============ QUICK NOTES ============ -->
-      <section class="card" id="quick">
+      <!-- ============ PRIVATE MESSAGE TO TEACHER ============ -->
+      <section class="card" id="report">
         <div class="card-head">
-          <h2><span class="dot dot-yellow"></span><span data-i18n="quick.title">Quick Notes</span></h2>
-          <span class="saved tiny muted" id="quickSaved"></span>
+          <h2><span class="dot dot-purple"></span><span data-i18n="rep.title">Message your teacher</span></h2>
         </div>
-        <textarea id="quickNotes" class="scratch" data-i18n-ph="quick.ph" placeholder="Jot down reminders… (saves automatically)"></textarea>
-      </section>
-
-      <!-- ============ CLASS NOTES ============ -->
-      <section class="card span-2" id="notes">
-        <div class="card-head">
-          <h2><span class="dot dot-green"></span><span data-i18n="notes.title">Class Notes</span></h2>
-          <div class="row-gap">
-            <input id="noteSearch" class="search" data-i18n-ph="notes.search" placeholder="Search notes…" />
-            <button class="btn btn-primary" id="noteNew" data-i18n="notes.new">+ New note</button>
-          </div>
-        </div>
-        <div class="notes-grid" id="notesGrid"></div>
-        <p class="empty" id="notesEmpty" data-i18n="notes.empty">No class notes yet. Click “+ New note” to start.</p>
-      </section>
-
-      <!-- ============ SCHEDULE ============ -->
-      <section class="card span-2" id="schedule">
-        <div class="card-head">
-          <h2><span class="dot dot-purple"></span><span data-i18n="sched.title">Class Schedule</span></h2>
-          <button class="btn" id="schedEdit" data-i18n="sched.edit">Edit</button>
-        </div>
-        <form class="sched-form hidden" id="schedForm" autocomplete="off">
-          <select id="schedDay" aria-label="Day"></select>
-          <input id="schedStart" type="time" required aria-label="Start" />
-          <input id="schedEnd" type="time" required aria-label="End" />
-          <select id="schedSubject" aria-label="Subject"></select>
-          <input id="schedRoom" maxlength="30" data-i18n-ph="sched.room" placeholder="Room / teacher" />
-          <button class="btn btn-primary" type="submit" data-i18n="common.add">Add</button>
+        <p class="notice" data-i18n="rep.privacy">🔒 Only teachers can read this.</p>
+        <form class="rep-form" id="repForm" autocomplete="off">
+          <select id="repCat" aria-label="Topic">
+            <option value="class" data-i18n="rep.cat.class">Question about class</option>
+            <option value="friend" data-i18n="rep.cat.friend">Problem with a classmate</option>
+            <option value="school" data-i18n="rep.cat.school">Something at school</option>
+            <option value="site" data-i18n="rep.cat.site">Problem with this website</option>
+            <option value="other" data-i18n="rep.cat.other">Other</option>
+          </select>
+          <textarea id="repMsg" rows="5" maxlength="1000" required data-i18n-ph="rep.msg" placeholder="Write your message…"></textarea>
+          <input id="repName" maxlength="30" data-i18n-ph="rep.name" placeholder="Name or nickname (optional)" />
+          <input id="repHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="btn btn-primary" type="submit" id="repSend" data-i18n="rep.send">Send to teacher</button>
+          <p class="tiny muted" id="repStatus" role="status" aria-live="polite"></p>
         </form>
-        <div class="week" id="week"></div>
-      </section>
-
-      <!-- ============ CALENDAR ============ -->
-      <section class="card span-2" id="calendar">
-        <div class="card-head">
-          <h2><span class="dot dot-blue"></span><span data-i18n="cal.title">Google Calendar</span></h2>
-          <div class="row-gap">
-            <a class="btn" href="https://calendar.google.com/" target="_blank" rel="noopener" data-i18n="cal.open">Open Google Calendar ↗</a>
-            <button class="btn" id="calSetup" data-i18n="cal.setup">Set calendar</button>
-          </div>
-        </div>
-        <form class="cal-form hidden" id="calForm">
-          <input id="calUrl" type="url" data-i18n-ph="cal.ph" placeholder="Paste the calendar's embed link (https://calendar.google.com/calendar/embed?src=…)" />
-          <button class="btn btn-primary" type="submit" data-i18n="cal.save">Save</button>
-          <button class="btn" type="button" id="calClear" data-i18n="cal.clear">Remove</button>
-          <p class="tiny muted full" data-i18n="cal.help">In Google Calendar: Settings → choose your class calendar → “Integrate calendar” → copy the “Public URL” or the src link from “Embed code”. The calendar must be shared publicly (or with your school account) to show here.</p>
-        </form>
-        <div class="cal-wrap" id="calWrap"></div>
       </section>
 
       <!-- ============ TEACHERS ============ -->
@@ -176,33 +157,9 @@
 
     <footer class="footer muted tiny">
       <span>© <span id="year"></span> B.D.N English Program · Bodindecha (Sing Singhaseni) School</span>
-      <span data-i18n="footer.local">Your notes are saved only in this browser.</span>
       <a class="link-btn" href="admin.html" data-i18n="footer.admin">Teacher login</a>
-      <span class="row-gap">
-        <button class="link-btn" id="exportBtn" data-i18n="footer.export">Back up data</button>
-        <label class="link-btn"><span data-i18n="footer.import">Restore</span><input type="file" id="importFile" accept="application/json" hidden /></label>
-      </span>
     </footer>
   </main>
-
-  <!-- ============ MODALS ============ -->
-  <dialog id="noteDialog" class="modal">
-    <form method="dialog" id="noteForm">
-      <h3 data-i18n="notes.edit">Class note</h3>
-      <div class="row-gap">
-        <select id="noteSubject" aria-label="Subject"></select>
-        <input id="noteDate" type="date" aria-label="Date" />
-      </div>
-      <input id="noteTitle" maxlength="100" data-i18n-ph="notes.titlePh" placeholder="Topic (e.g. Unit 3: Past Simple)" required />
-      <textarea id="noteBody" rows="10" data-i18n-ph="notes.bodyPh" placeholder="Write your notes here…"></textarea>
-      <div class="modal-actions">
-        <button class="btn danger" type="button" id="noteDelete" data-i18n="common.delete">Delete</button>
-        <span class="spacer"></span>
-        <button class="btn" value="cancel" formnovalidate data-i18n="common.cancel">Cancel</button>
-        <button class="btn btn-primary" value="save" data-i18n="common.save">Save</button>
-      </div>
-    </form>
-  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

@@ -14,100 +14,70 @@
   };
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const todayISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
-
-  // ---------- Subjects ----------
-  const SUBJECTS = [
-    { id: 'english', en: 'English', th: 'ภาษาอังกฤษ', c: 'var(--blue)' },
-    { id: 'math', en: 'Math', th: 'คณิตศาสตร์', c: 'var(--red)' },
-    { id: 'science', en: 'Science', th: 'วิทยาศาสตร์', c: 'var(--green)' },
-    { id: 'thai', en: 'Thai', th: 'ภาษาไทย', c: 'var(--orange)' },
-    { id: 'social', en: 'Social Studies', th: 'สังคมศึกษา', c: 'var(--purple)' },
-    { id: 'chinese', en: 'Chinese', th: 'ภาษาจีน', c: 'var(--pink)' },
-    { id: 'computing', en: 'Computing', th: 'วิทยาการคำนวณ', c: 'var(--teal)' },
-    { id: 'health', en: 'Health & PE', th: 'สุขศึกษาและพลศึกษา', c: 'var(--yellow)' },
-    { id: 'arts', en: 'Arts & Music', th: 'ศิลปะและดนตรี', c: 'var(--pink)' },
-    { id: 'other', en: 'Other', th: 'อื่น ๆ', c: 'var(--muted)' }
-  ];
-  const subj = (id) => SUBJECTS.find((s) => s.id === id) || SUBJECTS[SUBJECTS.length - 1];
-  const subjName = (id) => subj(id)[lang];
 
   // ---------- i18n ----------
   const I18N = {
     en: {
-      'nav.ann': 'Announcement', 'nav.focus': 'Focus', 'nav.notes': 'Notes', 'nav.schedule': 'Schedule', 'nav.calendar': 'Calendar', 'nav.teachers': 'Teachers',
+      'nav.ann': 'Announcement', 'nav.calendar': 'Calendar', 'nav.report': 'Report', 'nav.focus': 'Focus', 'nav.teachers': 'Teachers',
       'hero.eyebrow': 'Grade 7 · English Program', 'hero.title': 'Welcome to your study hub',
-      'hero.sub': 'Read class announcements, focus with the timer, keep class notes and check your grades, all in one place. Everything you type saves on this device automatically.',
+      'hero.sub': 'Read class announcements, check the class calendar, send a private message to your teacher and check your grades, all in one place.',
       'hero.grades': 'Open Grade Tracker', 'hero.gradesNote': 'Sign in with your school (bodindechanon.ac.th) Google account.',
       'hero.ann': 'announcements', 'hero.pinned': 'pinned', 'hero.pomos': 'focus sessions today',
       'ann.title': 'Announcement', 'ann.refresh': 'Refresh', 'ann.empty': 'No announcements right now.',
       'ann.notSetup': 'Announcements from teachers will show here once the teacher connects the announcement sheet.',
       'ann.offline': 'Could not reach the announcement board. Showing the last saved copy.', 'ann.loading': 'Loading announcements…',
-      'ann.important': 'Important', 'ann.pinned': 'Pinned', 'ann.posted': 'Posted', 'ann.event': 'Date', 'common.add': 'Add',
-      'prio.high': 'High', 'prio.medium': 'Medium', 'prio.low': 'Low',
+      'ann.important': 'Important', 'ann.pinned': 'Pinned', 'ann.posted': 'Posted', 'ann.event': 'Date',
       'pomo.title': 'Focus Timer', 'pomo.focus': 'Focus 25', 'pomo.break': 'Break 5', 'pomo.start': 'Start', 'pomo.pause': 'Pause', 'pomo.resume': 'Resume', 'pomo.reset': 'Reset',
       'pomo.labelFocus': 'Time to focus', 'pomo.labelBreak': 'Take a break', 'pomo.doneFocus': 'Great focus! Time for a 5-minute break.', 'pomo.doneBreak': 'Break over. Ready to focus again?',
-      'quick.title': 'Quick Notes', 'quick.ph': 'Jot down reminders… (saves automatically)', 'quick.saved': 'Saved',
-      'notes.title': 'Class Notes', 'notes.search': 'Search notes…', 'notes.new': '+ New note', 'notes.empty': 'No class notes yet. Click “+ New note” to start.',
-      'notes.edit': 'Class note', 'notes.titlePh': 'Topic (e.g. Unit 3: Past Simple)', 'notes.bodyPh': 'Write your notes here…',
-      'sched.title': 'Class Schedule', 'sched.edit': 'Edit', 'sched.doneEdit': 'Done', 'sched.room': 'Room / teacher', 'sched.empty': 'No classes', 'sched.today': 'Today',
-      'sched.hint': 'Click “Edit” to add your classes.', 'sched.bad': 'End time must be after start time.',
-      'cal.title': 'Google Calendar', 'cal.open': 'Open Google Calendar ↗', 'cal.setup': 'Set calendar', 'cal.save': 'Save', 'cal.clear': 'Remove',
-      'cal.ph': "Paste the calendar's embed link (https://calendar.google.com/calendar/embed?src=…)",
-      'cal.help': 'In Google Calendar: Settings → choose your class calendar → “Integrate calendar” → copy the “Public URL” or the src link from “Embed code”. The calendar must be shared publicly (or with your school account) to show here.',
-      'cal.empty': 'No calendar connected yet. Click “Set calendar” and paste your class calendar link.', 'cal.bad': 'Please paste a calendar.google.com link.',
+      'cal.title': 'Class Calendar', 'cal.open': 'Open in Google Calendar ↗', 'cal.add': '+ Add to my Google Calendar', 'cal.ics': 'Download .ics (Apple / Outlook)',
+      'cal.subscribe': 'Subscribe on iPhone / Mac',
+      'cal.help': 'Adding the calendar keeps it up to date automatically. The .ics file is a one-time copy.',
+      'rep.title': 'Message your teacher', 'rep.privacy': '🔒 Only teachers can read this. It is not shown on the website. You don’t have to give your name. If someone is in danger, tell a teacher or a parent in person right away.',
+      'rep.cat': 'Topic', 'rep.cat.class': 'Question about class', 'rep.cat.friend': 'Problem with a classmate', 'rep.cat.school': 'Something at school', 'rep.cat.site': 'Problem with this website', 'rep.cat.other': 'Other',
+      'rep.msg': 'Write your message… (no passwords or phone numbers)', 'rep.name': 'Name or nickname (optional)', 'rep.send': 'Send to teacher',
+      'rep.sending': 'Sending…', 'rep.sent': 'Sent! Only your teacher will see it. Thank you.', 'rep.fail': 'Could not send. Please try again later or tell your teacher in person.',
+      'rep.busy': 'Too many messages right now. Please try again in a few minutes.', 'rep.short': 'Please write a little more (at least 5 characters).', 'rep.off': 'Messages will work once the teacher connects the announcement sheet.',
       'tea.title': 'Our Teachers', 'tea.placeholder': 'Sample',
       'tea.privacy': '🔒 Teacher photos are shown only with each teacher’s permission.',
-      'common.delete': 'Delete', 'common.cancel': 'Cancel', 'common.save': 'Save', 'common.confirmDel': 'Delete this?',
-      'footer.local': 'Your notes are saved only in this browser.', 'footer.admin': 'Teacher login', 'footer.export': 'Back up data', 'footer.import': 'Restore',
-      'io.done': 'Backup downloaded', 'io.restored': 'Data restored', 'io.bad': 'That file is not a valid backup',
-      'err.storage': 'Storage is full. Try a smaller photo or delete some items.',
-      'days': ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+      'footer.admin': 'Teacher login', 'err.storage': 'Storage is full.'
     },
     th: {
-      'nav.ann': 'ประกาศ', 'nav.focus': 'จับเวลา', 'nav.notes': 'สมุดโน้ต', 'nav.schedule': 'ตารางเรียน', 'nav.calendar': 'ปฏิทิน', 'nav.teachers': 'คุณครู',
+      'nav.ann': 'ประกาศ', 'nav.calendar': 'ปฏิทิน', 'nav.report': 'แจ้งคุณครู', 'nav.focus': 'จับเวลา', 'nav.teachers': 'คุณครู',
       'hero.eyebrow': 'มัธยมศึกษาปีที่ 1 · English Program', 'hero.title': 'ยินดีต้อนรับสู่พื้นที่การเรียนของคุณ',
-      'hero.sub': 'อ่านประกาศของห้อง จับเวลาอ่านหนังสือ จดโน้ตในห้องเรียน และดูคะแนนได้ในที่เดียว ทุกอย่างที่พิมพ์จะบันทึกในเครื่องนี้อัตโนมัติ',
+      'hero.sub': 'อ่านประกาศของห้อง ดูปฏิทินของห้อง ส่งข้อความลับถึงคุณครู และดูคะแนนได้ในที่เดียว',
       'hero.grades': 'เปิดระบบติดตามคะแนน', 'hero.gradesNote': 'เข้าสู่ระบบด้วยบัญชี Google ของโรงเรียน (bodindechanon.ac.th)',
       'hero.ann': 'ประกาศ', 'hero.pinned': 'ปักหมุด', 'hero.pomos': 'รอบโฟกัสวันนี้',
       'ann.title': 'ประกาศ', 'ann.refresh': 'รีเฟรช', 'ann.empty': 'ยังไม่มีประกาศในตอนนี้',
       'ann.notSetup': 'ประกาศจากคุณครูจะแสดงที่นี่ เมื่อคุณครูเชื่อมต่อชีตประกาศแล้ว',
       'ann.offline': 'เชื่อมต่อกระดานประกาศไม่ได้ กำลังแสดงข้อมูลที่บันทึกไว้ล่าสุด', 'ann.loading': 'กำลังโหลดประกาศ…',
-      'ann.important': 'สำคัญ', 'ann.pinned': 'ปักหมุด', 'ann.posted': 'ประกาศเมื่อ', 'ann.event': 'วันที่', 'common.add': 'เพิ่ม',
-      'prio.high': 'ด่วนมาก', 'prio.medium': 'ปานกลาง', 'prio.low': 'ไม่ด่วน',
+      'ann.important': 'สำคัญ', 'ann.pinned': 'ปักหมุด', 'ann.posted': 'ประกาศเมื่อ', 'ann.event': 'วันที่',
       'pomo.title': 'จับเวลาโฟกัส', 'pomo.focus': 'โฟกัส 25', 'pomo.break': 'พัก 5', 'pomo.start': 'เริ่ม', 'pomo.pause': 'หยุดชั่วคราว', 'pomo.resume': 'ทำต่อ', 'pomo.reset': 'เริ่มใหม่',
       'pomo.labelFocus': 'ได้เวลาโฟกัส', 'pomo.labelBreak': 'พักสักครู่', 'pomo.doneFocus': 'เยี่ยมมาก! พัก 5 นาทีกัน', 'pomo.doneBreak': 'หมดเวลาพัก พร้อมโฟกัสต่อหรือยัง?',
-      'quick.title': 'โน้ตด่วน', 'quick.ph': 'จดเรื่องที่ต้องจำ… (บันทึกอัตโนมัติ)', 'quick.saved': 'บันทึกแล้ว',
-      'notes.title': 'สมุดโน้ตในห้องเรียน', 'notes.search': 'ค้นหาโน้ต…', 'notes.new': '+ โน้ตใหม่', 'notes.empty': 'ยังไม่มีโน้ต กด “+ โน้ตใหม่” เพื่อเริ่ม',
-      'notes.edit': 'โน้ตในห้องเรียน', 'notes.titlePh': 'หัวข้อ (เช่น Unit 3: Past Simple)', 'notes.bodyPh': 'เขียนโน้ตที่นี่…',
-      'sched.title': 'ตารางเรียน', 'sched.edit': 'แก้ไข', 'sched.doneEdit': 'เสร็จสิ้น', 'sched.room': 'ห้อง / ครู', 'sched.empty': 'ไม่มีคาบเรียน', 'sched.today': 'วันนี้',
-      'sched.hint': 'กด “แก้ไข” เพื่อเพิ่มคาบเรียน', 'sched.bad': 'เวลาเลิกต้องอยู่หลังเวลาเริ่ม',
-      'cal.title': 'Google ปฏิทิน', 'cal.open': 'เปิด Google ปฏิทิน ↗', 'cal.setup': 'ตั้งค่าปฏิทิน', 'cal.save': 'บันทึก', 'cal.clear': 'ลบ',
-      'cal.ph': 'วางลิงก์ฝังปฏิทิน (https://calendar.google.com/calendar/embed?src=…)',
-      'cal.help': 'ใน Google ปฏิทิน: การตั้งค่า → เลือกปฏิทินของห้อง → “ผสานรวมปฏิทิน” → คัดลอก “URL สาธารณะ” หรือลิงก์ src จาก “โค้ดสำหรับฝัง” ปฏิทินต้องแชร์แบบสาธารณะ (หรือกับบัญชีโรงเรียน) จึงจะแสดงได้',
-      'cal.empty': 'ยังไม่ได้เชื่อมปฏิทิน กด “ตั้งค่าปฏิทิน” แล้ววางลิงก์ปฏิทินของห้อง', 'cal.bad': 'กรุณาวางลิงก์จาก calendar.google.com',
+      'cal.title': 'ปฏิทินของห้อง', 'cal.open': 'เปิดใน Google ปฏิทิน ↗', 'cal.add': '+ เพิ่มลงใน Google ปฏิทินของฉัน', 'cal.ics': 'ดาวน์โหลด .ics (Apple / Outlook)',
+      'cal.subscribe': 'ติดตามบน iPhone / Mac',
+      'cal.help': 'การเพิ่มปฏิทินจะอัปเดตให้อัตโนมัติ ส่วนไฟล์ .ics เป็นสำเนาครั้งเดียว',
+      'rep.title': 'ส่งข้อความถึงคุณครู', 'rep.privacy': '🔒 มีเพียงคุณครูเท่านั้นที่อ่านได้ ข้อความจะไม่แสดงบนเว็บไซต์ ไม่ต้องใส่ชื่อก็ได้ ถ้ามีใครกำลังตกอยู่ในอันตราย ให้บอกคุณครูหรือผู้ปกครองทันที',
+      'rep.cat': 'หัวข้อ', 'rep.cat.class': 'คำถามเรื่องการเรียน', 'rep.cat.friend': 'ปัญหากับเพื่อนในห้อง', 'rep.cat.school': 'เรื่องที่โรงเรียน', 'rep.cat.site': 'ปัญหาของเว็บไซต์นี้', 'rep.cat.other': 'อื่น ๆ',
+      'rep.msg': 'เขียนข้อความ… (ห้ามใส่รหัสผ่านหรือเบอร์โทร)', 'rep.name': 'ชื่อหรือชื่อเล่น (ไม่ใส่ก็ได้)', 'rep.send': 'ส่งถึงคุณครู',
+      'rep.sending': 'กำลังส่ง…', 'rep.sent': 'ส่งแล้ว! มีเพียงคุณครูที่เห็นข้อความนี้ ขอบคุณนะ', 'rep.fail': 'ส่งไม่สำเร็จ ลองใหม่ภายหลัง หรือบอกคุณครูโดยตรง',
+      'rep.busy': 'มีข้อความเข้ามามากเกินไป ลองใหม่ในอีกไม่กี่นาที', 'rep.short': 'กรุณาเขียนเพิ่มอีกนิด (อย่างน้อย 5 ตัวอักษร)', 'rep.off': 'จะส่งข้อความได้เมื่อคุณครูเชื่อมต่อชีตประกาศแล้ว',
       'tea.title': 'ครูของเรา', 'tea.placeholder': 'ตัวอย่าง',
       'tea.privacy': '🔒 แสดงรูปคุณครูเฉพาะเมื่อได้รับอนุญาตจากคุณครูแต่ละท่านแล้วเท่านั้น',
-      'common.delete': 'ลบ', 'common.cancel': 'ยกเลิก', 'common.save': 'บันทึก', 'common.confirmDel': 'ต้องการลบใช่ไหม?',
-      'footer.local': 'โน้ตของคุณบันทึกไว้ในเบราว์เซอร์นี้เท่านั้น', 'footer.admin': 'สำหรับคุณครู', 'footer.export': 'สำรองข้อมูล', 'footer.import': 'กู้คืน',
-      'io.done': 'ดาวน์โหลดไฟล์สำรองแล้ว', 'io.restored': 'กู้คืนข้อมูลแล้ว', 'io.bad': 'ไฟล์นี้ไม่ใช่ไฟล์สำรองที่ถูกต้อง',
-      'err.storage': 'พื้นที่เก็บข้อมูลเต็ม ลองใช้รูปที่เล็กลงหรือลบบางรายการ',
-      'days': ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์']
+      'footer.admin': 'สำหรับคุณครู', 'err.storage': 'พื้นที่เก็บข้อมูลเต็ม'
     }
   };
   let lang = load('lang', 'en');
   const t = (k) => (I18N[lang][k] !== undefined ? I18N[lang][k] : I18N.en[k] || k);
+  const CONFIG = window.BDN_CONFIG || {};
 
   function applyLang() {
     document.documentElement.lang = lang;
     $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
     $$('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
     $('#langToggle').textContent = lang === 'en' ? 'TH' : 'EN';
-    fillSubjectSelects();
-    fillDaySelect();
-    renderDate(); renderAnnouncements(); renderNotes(); renderSchedule(); renderCalendar(); renderGallery(); renderPomo();
+    renderDate(); renderAnnouncements(); renderCalendar(); renderGallery(); renderPomo();
   }
   $('#langToggle').addEventListener('click', () => { lang = lang === 'en' ? 'th' : 'en'; save('lang', lang); applyLang(); });
 
@@ -133,21 +103,8 @@
   $$('#nav a').forEach((a) => a.addEventListener('click', () => $('#nav').classList.remove('open')));
   $('#year').textContent = new Date().getFullYear();
 
-  function fillSubjectSelects() {
-    ['#noteSubject', '#schedSubject'].forEach((sel) => {
-      const el = $(sel); const cur = el.value;
-      el.innerHTML = SUBJECTS.map((s) => `<option value="${s.id}">${esc(s[lang])}</option>`).join('');
-      if (cur) el.value = cur;
-    });
-  }
-  function fillDaySelect() {
-    const el = $('#schedDay'); const cur = el.value || '1';
-    el.innerHTML = [1, 2, 3, 4, 5].map((d) => `<option value="${d}">${t('days')[d]}</option>`).join('');
-    el.value = cur;
-  }
-
   // ---------- Announcements (posted by teachers on admin.html, read-only here) ----------
-  const ANN_API = ((window.BDN_CONFIG || {}).announcementsApi || '').trim();
+  const ANN_API = (CONFIG.announcementsApi || '').trim();
   let announcements = load('annCache', []);
   let annState = ANN_API ? 'loading' : 'notSetup';
 
@@ -249,138 +206,47 @@
     } catch (e) { /* audio not available */ }
   }
 
-  // ---------- Quick notes ----------
-  const quick = $('#quickNotes');
-  quick.value = load('quick', '');
-  let quickTimer;
-  quick.addEventListener('input', () => {
-    $('#quickSaved').textContent = '…';
-    clearTimeout(quickTimer);
-    quickTimer = setTimeout(() => { if (save('quick', quick.value)) $('#quickSaved').textContent = '✓ ' + t('quick.saved'); }, 400);
-  });
-
-  // ---------- Class notes ----------
-  let notes = load('notes', []);
-  let editingNote = null;
-  function renderNotes() {
-    const q = $('#noteSearch').value.trim().toLowerCase();
-    const shown = notes
-      .filter((n) => !q || (n.title + ' ' + n.body + ' ' + subjName(n.subject)).toLowerCase().includes(q))
-      .sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.updated - a.updated);
-    $('#notesGrid').innerHTML = shown.map((n) => {
-      const s = subj(n.subject);
-      return `<button class="note-card" data-id="${n.id}" style="--c:${s.c}">
-        <h4>${esc(n.title)}</h4>
-        <p>${esc(n.body)}</p>
-        <span class="task-meta"><span class="tag" style="--c:${s.c}">${esc(s[lang])}</span>${n.date ? fmtDate(n.date) : ''}</span>
-      </button>`;
-    }).join('');
-    $('#notesEmpty').style.display = shown.length ? 'none' : 'block';
-  }
-  function openNote(n) {
-    editingNote = n ? n.id : null;
-    $('#noteSubject').value = n ? n.subject : 'english';
-    $('#noteDate').value = n ? n.date : todayISO();
-    $('#noteTitle').value = n ? n.title : '';
-    $('#noteBody').value = n ? n.body : '';
-    $('#noteDelete').style.display = n ? '' : 'none';
-    $('#noteDialog').showModal();
-    $('#noteTitle').focus();
-  }
-  $('#noteNew').addEventListener('click', () => openNote(null));
-  $('#notesGrid').addEventListener('click', (e) => {
-    const c = e.target.closest('.note-card'); if (c) openNote(notes.find((n) => n.id === c.dataset.id));
-  });
-  $('#noteSearch').addEventListener('input', renderNotes);
-  $('#noteDialog').addEventListener('close', () => {
-    if ($('#noteDialog').returnValue !== 'save') return;
-    const data = { subject: $('#noteSubject').value, date: $('#noteDate').value, title: $('#noteTitle').value.trim(), body: $('#noteBody').value, updated: Date.now() };
-    if (!data.title) return;
-    if (editingNote) Object.assign(notes.find((n) => n.id === editingNote), data);
-    else notes.push(Object.assign({ id: uid() }, data));
-    save('notes', notes); renderNotes();
-  });
-  $('#noteDelete').addEventListener('click', () => {
-    if (!confirm(t('common.confirmDel'))) return;
-    notes = notes.filter((n) => n.id !== editingNote); save('notes', notes);
-    $('#noteDialog').close('deleted'); renderNotes();
-  });
-
-  // ---------- Schedule ----------
-  let schedule = load('schedule', []);
-  let schedEditing = false;
-  function renderSchedule() {
-    const now = new Date(); const dow = now.getDay();
-    const hm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-    const week = $('#week');
-    week.classList.toggle('editing', schedEditing);
-    week.innerHTML = [1, 2, 3, 4, 5].map((d) => {
-      const slots = schedule.filter((s) => +s.day === d).sort((a, b) => a.start.localeCompare(b.start));
-      return `<div class="day ${d === dow ? 'is-today' : ''}">
-        <h4>${t('days')[d]}${d === dow ? `<small>${t('sched.today')}</small>` : ''}</h4>
-        ${slots.length ? slots.map((s) => {
-          const sj = subj(s.subject); const isNow = d === dow && s.start <= hm && hm < s.end;
-          return `<div class="slot ${isNow ? 'now' : ''}" style="--c:${sj.c}">
-            <b>${esc(sj[lang])}</b><span>${s.start}–${s.end}${s.room ? ' · ' + esc(s.room) : ''}</span>
-            <button class="del-btn" data-id="${s.id}" aria-label="${t('common.delete')}">✕</button>
-          </div>`;
-        }).join('') : `<p class="tiny muted" style="margin:0">${schedule.length ? t('sched.empty') : t('sched.hint')}</p>`}
-      </div>`;
-    }).join('');
-    $('#schedEdit').textContent = schedEditing ? t('sched.doneEdit') : t('sched.edit');
-  }
-  $('#schedEdit').addEventListener('click', () => {
-    schedEditing = !schedEditing; $('#schedForm').classList.toggle('hidden', !schedEditing); renderSchedule();
-  });
-  $('#schedForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const s = { id: uid(), day: $('#schedDay').value, start: $('#schedStart').value, end: $('#schedEnd').value, subject: $('#schedSubject').value, room: $('#schedRoom').value.trim() };
-    if (s.end <= s.start) { toast(t('sched.bad')); return; }
-    schedule.push(s); save('schedule', schedule);
-    $('#schedStart').value = s.end; $('#schedEnd').value = ''; $('#schedRoom').value = '';
-    renderSchedule();
-  });
-  $('#week').addEventListener('click', (e) => {
-    const b = e.target.closest('.del-btn'); if (!b) return;
-    schedule = schedule.filter((s) => s.id !== b.dataset.id); save('schedule', schedule); renderSchedule();
-  });
-  setInterval(renderSchedule, 60 * 1000);
-
-  // ---------- Google Calendar ----------
-  // Class calendar shown to everyone by default. "Set calendar" saves a personal override in this browser;
-  // "Remove" clears the override and goes back to this default.
-  const DEFAULT_CALENDAR = 'https://calendar.google.com/calendar/embed?src=c_b9aafd0c6e33a338022171d8b5a99721eb82283596c16d8119aa7fc21255271a%40group.calendar.google.com&ctz=Asia%2FBangkok';
-  function toEmbedUrl(raw) {
-    let u; try { u = new URL(raw.trim()); } catch (e) { return null; }
-    if (u.hostname !== 'calendar.google.com') return null;
-    if (u.pathname.includes('/calendar/embed')) return u.toString();
-    // Accept "Public URL" (…/calendar/u/0?cid=…) or ical-style links with a src/cid
-    const id = u.searchParams.get('src') || u.searchParams.get('cid');
-    if (!id) return null;
-    let cal = id;
-    try { if (!id.includes('@')) cal = atob(id); } catch (e) { cal = id; }
-    return 'https://calendar.google.com/calendar/embed?src=' + encodeURIComponent(cal);
+  // ---------- Class calendar (view + export; the calendar itself is set in js/config.js) ----------
+  const CAL_ID = (CONFIG.calendarId || '').trim();
+  function setupCalendarLinks() {
+    const id = encodeURIComponent(CAL_ID);
+    const ics = `https://calendar.google.com/calendar/ical/${id}/public/basic.ics`;
+    $('#calOpen').href = `https://calendar.google.com/calendar/embed?src=${id}&ctz=Asia%2FBangkok`;
+    $('#calAdd').href = `https://calendar.google.com/calendar/render?cid=${id}`;
+    $('#calIcs').href = ics;
+    $('#calWebcal').href = ics.replace(/^https:/, 'webcal:');
   }
   function renderCalendar() {
-    const url = load('calendar', DEFAULT_CALENDAR);
-    const wrap = $('#calWrap');
-    if (!url) { wrap.innerHTML = `<div class="cal-empty">📅 ${t('cal.empty')}</div>`; return; }
-    const u = new URL(url);
-    u.searchParams.set('hl', lang === 'th' ? 'th' : 'en');
+    if (!CAL_ID) { $('#calendar').classList.add('hidden'); return; }
+    const u = new URL('https://calendar.google.com/calendar/embed');
+    u.searchParams.set('src', CAL_ID);
     u.searchParams.set('ctz', 'Asia/Bangkok');
-    if (!u.searchParams.has('mode')) u.searchParams.set('mode', 'WEEK');
-    const iframe = wrap.querySelector('iframe');
+    u.searchParams.set('hl', lang === 'th' ? 'th' : 'en');
+    u.searchParams.set('mode', 'WEEK');
+    const wrap = $('#calWrap'); const iframe = wrap.querySelector('iframe');
     if (iframe && iframe.src === u.toString()) return;
     wrap.innerHTML = `<iframe src="${esc(u.toString())}" loading="lazy" title="Google Calendar"></iframe>`;
   }
-  $('#calSetup').addEventListener('click', () => { $('#calForm').classList.toggle('hidden'); $('#calUrl').value = load('calendar', DEFAULT_CALENDAR); });
-  $('#calForm').addEventListener('submit', (e) => {
+  if (CAL_ID) setupCalendarLinks();
+
+  // ---------- Private message to teacher (stored in the Reports sheet; only admins can read) ----------
+  $('#repForm').addEventListener('submit', (e) => {
     e.preventDefault();
-    const url = toEmbedUrl($('#calUrl').value);
-    if (!url) { toast(t('cal.bad')); return; }
-    save('calendar', url); $('#calForm').classList.add('hidden'); renderCalendar();
+    const status = $('#repStatus'); const btn = $('#repSend');
+    const message = $('#repMsg').value.trim();
+    if (!ANN_API) { status.textContent = t('rep.off'); return; }
+    if (message.length < 5) { status.textContent = t('rep.short'); return; }
+    btn.disabled = true; status.textContent = t('rep.sending');
+    const body = { action: 'report', category: $('#repCat').value, message, nickname: $('#repName').value.trim(), website: $('#repHp').value };
+    fetch(ANN_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.ok) { $('#repForm').reset(); status.textContent = t('rep.sent'); }
+        else status.textContent = t(d.error === 'busy' ? 'rep.busy' : 'rep.fail');
+      })
+      .catch(() => { status.textContent = t('rep.fail'); })
+      .finally(() => { btn.disabled = false; });
   });
-  $('#calClear').addEventListener('click', () => { localStorage.removeItem(KEY('calendar')); $('#calUrl').value = ''; renderCalendar(); });
 
   // ---------- Teachers gallery (data in js/teachers.js) ----------
   const teachers = Array.isArray(window.BDN_TEACHERS) ? window.BDN_TEACHERS : [];
@@ -402,26 +268,6 @@
   function renderGallery() {
     $('#gallery').innerHTML = teachers.map(teacherCard).join('');
   }
-
-  // ---------- Backup / restore ----------
-  const BACKUP_KEYS = ['notes', 'schedule', 'quick', 'calendar', 'lang'];
-  $('#exportBtn').addEventListener('click', () => {
-    const data = { app: 'bdn-english-program', version: 1, exported: new Date().toISOString() };
-    BACKUP_KEYS.forEach((k) => { data[k] = load(k, null); });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
-    a.download = 'bdn-backup-' + todayISO() + '.json'; a.click(); URL.revokeObjectURL(a.href);
-    toast(t('io.done'));
-  });
-  $('#importFile').addEventListener('change', (e) => {
-    const f = e.target.files[0]; if (!f) return;
-    f.text().then((txt) => {
-      const data = JSON.parse(txt);
-      if (data.app !== 'bdn-english-program') throw new Error('bad');
-      BACKUP_KEYS.forEach((k) => { if (data[k] != null) save(k, data[k]); });
-      location.reload();
-    }).catch(() => toast(t('io.bad')));
-  });
 
   // ---------- Init ----------
   applyLang();

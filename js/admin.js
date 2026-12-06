@@ -7,6 +7,9 @@
   const PASS_KEY = 'bdn.adminPass'; // sessionStorage only: cleared when the tab closes
   let items = [];
   let editingId = null;
+  let reports = [];
+  let repFilter = 'new';
+  const CATS = { class: 'Question about class', friend: 'Problem with a classmate', school: 'Something at school', site: 'Website problem', other: 'Other' };
 
   const ERRORS = {
     wrong_passcode: 'Wrong passcode.',
@@ -55,8 +58,44 @@
 
   // ---------- List + dashboard ----------
   function refresh() {
+    call('reports').then((d) => { if (d.ok) { reports = d.items || []; renderReports(); } });
     return call('list').then((d) => { if (d.ok) { items = d.items || []; render(); } else if (d.error === 'network') toast(errText('network')); });
   }
+
+  // ---------- Private messages ----------
+  function renderReports() {
+    const shown = reports.filter((r) => repFilter === 'all' || r.status === 'new');
+    $('#sNewRep').textContent = reports.filter((r) => r.status === 'new').length;
+    $('#repEmpty').style.display = shown.length ? 'none' : 'block';
+    $('#repList').innerHTML = shown.map((r) => `<li class="ann ${r.status === 'new' ? 'unread' : ''}" data-id="${esc(r.id)}">
+        <div class="ann-head">
+          <span class="ann-title">${esc(CATS[r.category] || 'Other')}</span>
+          ${r.status === 'new' ? '<span class="tag" style="--c:var(--purple)">New</span>' : ''}
+        </div>
+        <div class="ann-body">${esc(r.message).replace(/\n/g, '<br>')}</div>
+        <div class="report-meta"><span>From: ${r.nickname ? esc(r.nickname) : '<em>anonymous</em>'}</span><span>· ${fmt(r.created, true)} ${new Date(r.created).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</span></div>
+        <div class="ann-actions">
+          <button class="btn" data-ract="mark">${r.status === 'new' ? 'Mark as read' : 'Mark as new'}</button>
+          <button class="btn danger" data-ract="delete">Delete</button>
+        </div>
+      </li>`).join('');
+  }
+  document.querySelectorAll('[data-rf]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-rf]').forEach((c) => c.classList.remove('active')); b.classList.add('active');
+    repFilter = b.dataset.rf; renderReports();
+  }));
+  $('#repList').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-ract]'); if (!b) return;
+    const id = b.closest('.ann').dataset.id; const r = reports.find((x) => x.id === id); if (!r) return;
+    if (b.dataset.ract === 'delete' && !confirm('Delete this message? This cannot be undone.')) return;
+    b.disabled = true;
+    const req = b.dataset.ract === 'mark' ? call('markReport', { id, status: r.status === 'new' ? 'read' : 'new' }) : call('deleteReport', { id });
+    req.then((d) => {
+      if (!d.ok) { toast(errText(d.error)); return; }
+      if (b.dataset.ract === 'delete') reports = reports.filter((x) => x.id !== id); else r.status = r.status === 'new' ? 'read' : 'new';
+      renderReports();
+    });
+  });
   $('#reload').addEventListener('click', refresh);
 
   function fmt(iso, withYear) {

@@ -307,7 +307,7 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible, .chip:focus-visib
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; padding: 22px; }
   .grid { grid-template-columns: 1fr; }
-  .span-2, .grid > #tasks { grid-column: auto; }
+  .span-2, .grid > #announcements { grid-column: auto; }
   .task-form { grid-template-columns: 1fr 1fr; }
   .task-form #taskTitle { grid-column: 1 / -1; }
   .task-form button { grid-column: 1 / -1; }
@@ -346,6 +346,16 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible, .chip:focus-visib
 .admin-form .full { grid-column: 1 / -1; }
 .admin-form label.check { display: flex; align-items: center; gap: 8px; font-size: .9rem; }
 .admin-form label.check input { width: 18px; height: 18px; accent-color: var(--accent); }
-.admin-stats { grid-template-columns: repeat(4, 1fr); margin: 0; }
+.admin-stats { grid-template-columns: repeat(5, 1fr); margin: 0; }
 .error-text { color: var(--danger); font-size: .85rem; min-height: 1.2em; margin: 0; }
 @media (max-width: 640px) { .admin-form { grid-template-columns: 1fr; } .admin-stats { grid-template-columns: repeat(2, 1fr); } }
+
+/* ===== Calendar export + private message form ===== */
+.cal-export { margin: 12px 0 0; line-height: 1.8; }
+.cal-export a { color: var(--accent-text); cursor: pointer; }
+.rep-form { display: flex; flex-direction: column; gap: 10px; }
+.rep-form .btn { align-self: flex-start; }
+.rep-form #repStatus { margin: 0; min-height: 1.2em; }
+.hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+.report-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: .78rem; color: var(--muted); }
+.ann.unread { border-left-color: var(--purple); }
