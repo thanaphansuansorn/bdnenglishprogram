@@ -3,8 +3,8 @@
 A single-page student hub for Grade 7 English Program students and parents (English / ไทย).
 
 ## Run it
-Open `index.html` in any browser. Notes, schedule, quick notes, calendar link and
-students added on the page save automatically in that browser's LocalStorage.
+Open `index.html` in any browser. Notes, schedule, quick notes and the calendar link
+save automatically in that browser's LocalStorage.
 Announcements come from teachers (see "Teacher announcements" below) and are the same for everyone.
 Use **Back up data / Restore** in the footer to move data to another device.
 
@@ -15,16 +15,15 @@ Use **Back up data / Restore** in the footer to move data to another device.
 - `js/config.js` – site settings (the announcements web app URL)
 - `admin.html`, `js/admin.js` – teacher admin page (dashboard + manage announcements)
 - `apps-script/Code.gs` – Google Apps Script backend for announcements (paste into Apps Script, not served by the site)
-- `js/students.js` – the class roster everyone sees
-- `images/students/` – put student photos here
+- `js/teachers.js` – the "Our Teachers" list everyone sees
+- `images/teachers/` – put teacher photos here
 
-## Add real students (visible to everyone)
-1. Get permission from each student **and** their parents before publishing a photo. Use nicknames only.
-2. Put photos in `images/students/` (square, ~400×400 px, under 200 KB), e.g. `mild.jpg`.
-3. Edit `js/students.js`: `{ nickname: "Mild", no: "12", photo: "images/students/mild.jpg" }`
-   and delete the `placeholder: true` sample lines.
-
-Students added with the "+ Add student" button stay on that one browser only.
+## Add real teachers (visible to everyone)
+1. Only publish a teacher's photo and name with that teacher's permission.
+2. Put photos in `images/teachers/` (square, ~400×400 px, under 200 KB), e.g. `kru-ann.jpg`.
+3. Edit `js/teachers.js`, for example
+   `{ name: { en: "Teacher Ann", th: "ครูแอน" }, role: { en: "English", th: "ภาษาอังกฤษ" }, photo: "images/teachers/kru-ann.jpg" }`,
+   and delete the `placeholder: true` sample entries.
 
 ## Teacher announcements (one-time setup)
 Announcements are stored in a Google Sheet and served by a small Google Apps Script web app.
@@ -53,6 +52,6 @@ The calendar must be shared publicly, or viewers must be signed in to an account
 ## Deploy on GitHub Pages
 The site is published from the `main` branch, root folder. Every push to `main` updates the live site within a minute or two.
 
-Note: a public GitHub Pages site can be seen by anyone with the link. Only publish student photos with consent.
+Note: a public GitHub Pages site can be seen by anyone with the link. Only publish photos with consent.
 
 Live site: https://thanaphansuansorn.github.io/bdnenglishprogram/

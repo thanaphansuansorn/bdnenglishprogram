@@ -37,7 +37,7 @@
   // ---------- i18n ----------
   const I18N = {
     en: {
-      'nav.ann': 'Announcement', 'nav.focus': 'Focus', 'nav.notes': 'Notes', 'nav.schedule': 'Schedule', 'nav.calendar': 'Calendar', 'nav.students': 'Students',
+      'nav.ann': 'Announcement', 'nav.focus': 'Focus', 'nav.notes': 'Notes', 'nav.schedule': 'Schedule', 'nav.calendar': 'Calendar', 'nav.teachers': 'Teachers',
       'hero.eyebrow': 'Grade 7 · English Program', 'hero.title': 'Welcome to your study hub',
       'hero.sub': 'Read class announcements, focus with the timer, keep class notes and check your grades, all in one place. Everything you type saves on this device automatically.',
       'hero.grades': 'Open Grade Tracker', 'hero.gradesNote': 'Sign in with your school (bodindechanon.ac.th) Google account.',
@@ -58,9 +58,8 @@
       'cal.ph': "Paste the calendar's embed link (https://calendar.google.com/calendar/embed?src=…)",
       'cal.help': 'In Google Calendar: Settings → choose your class calendar → “Integrate calendar” → copy the “Public URL” or the src link from “Embed code”. The calendar must be shared publicly (or with your school account) to show here.',
       'cal.empty': 'No calendar connected yet. Click “Set calendar” and paste your class calendar link.', 'cal.bad': 'Please paste a calendar.google.com link.',
-      'stu.title': 'Our Class', 'stu.add': '+ Add student', 'stu.nick': 'Nickname (e.g. Mild)', 'stu.no': 'Class number (optional)', 'stu.photo': 'Choose photo',
-      'stu.photoNote': 'Photos are resized and stored only in this browser.', 'stu.placeholder': 'Sample', 'stu.local': 'This device', 'stu.noLabel': 'No.',
-      'stu.privacy': '🔒 Please only show a student’s photo with permission from the student and their parents. Use nicknames, not full names, on a public site.',
+      'tea.title': 'Our Teachers', 'tea.placeholder': 'Sample',
+      'tea.privacy': '🔒 Teacher photos are shown only with each teacher’s permission.',
       'common.delete': 'Delete', 'common.cancel': 'Cancel', 'common.save': 'Save', 'common.confirmDel': 'Delete this?',
       'footer.local': 'Your notes are saved only in this browser.', 'footer.admin': 'Teacher login', 'footer.export': 'Back up data', 'footer.import': 'Restore',
       'io.done': 'Backup downloaded', 'io.restored': 'Data restored', 'io.bad': 'That file is not a valid backup',
@@ -68,7 +67,7 @@
       'days': ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
     },
     th: {
-      'nav.ann': 'ประกาศ', 'nav.focus': 'จับเวลา', 'nav.notes': 'สมุดโน้ต', 'nav.schedule': 'ตารางเรียน', 'nav.calendar': 'ปฏิทิน', 'nav.students': 'เพื่อนในห้อง',
+      'nav.ann': 'ประกาศ', 'nav.focus': 'จับเวลา', 'nav.notes': 'สมุดโน้ต', 'nav.schedule': 'ตารางเรียน', 'nav.calendar': 'ปฏิทิน', 'nav.teachers': 'คุณครู',
       'hero.eyebrow': 'มัธยมศึกษาปีที่ 1 · English Program', 'hero.title': 'ยินดีต้อนรับสู่พื้นที่การเรียนของคุณ',
       'hero.sub': 'อ่านประกาศของห้อง จับเวลาอ่านหนังสือ จดโน้ตในห้องเรียน และดูคะแนนได้ในที่เดียว ทุกอย่างที่พิมพ์จะบันทึกในเครื่องนี้อัตโนมัติ',
       'hero.grades': 'เปิดระบบติดตามคะแนน', 'hero.gradesNote': 'เข้าสู่ระบบด้วยบัญชี Google ของโรงเรียน (bodindechanon.ac.th)',
@@ -89,9 +88,8 @@
       'cal.ph': 'วางลิงก์ฝังปฏิทิน (https://calendar.google.com/calendar/embed?src=…)',
       'cal.help': 'ใน Google ปฏิทิน: การตั้งค่า → เลือกปฏิทินของห้อง → “ผสานรวมปฏิทิน” → คัดลอก “URL สาธารณะ” หรือลิงก์ src จาก “โค้ดสำหรับฝัง” ปฏิทินต้องแชร์แบบสาธารณะ (หรือกับบัญชีโรงเรียน) จึงจะแสดงได้',
       'cal.empty': 'ยังไม่ได้เชื่อมปฏิทิน กด “ตั้งค่าปฏิทิน” แล้ววางลิงก์ปฏิทินของห้อง', 'cal.bad': 'กรุณาวางลิงก์จาก calendar.google.com',
-      'stu.title': 'เพื่อนในห้องของเรา', 'stu.add': '+ เพิ่มนักเรียน', 'stu.nick': 'ชื่อเล่น (เช่น มายด์)', 'stu.no': 'เลขที่ (ไม่บังคับ)', 'stu.photo': 'เลือกรูป',
-      'stu.photoNote': 'รูปจะถูกย่อขนาดและเก็บไว้ในเบราว์เซอร์นี้เท่านั้น', 'stu.placeholder': 'ตัวอย่าง', 'stu.local': 'เครื่องนี้', 'stu.noLabel': 'เลขที่',
-      'stu.privacy': '🔒 แสดงรูปนักเรียนเฉพาะเมื่อได้รับอนุญาตจากนักเรียนและผู้ปกครองแล้วเท่านั้น และใช้ชื่อเล่นแทนชื่อจริงบนเว็บสาธารณะ',
+      'tea.title': 'ครูของเรา', 'tea.placeholder': 'ตัวอย่าง',
+      'tea.privacy': '🔒 แสดงรูปคุณครูเฉพาะเมื่อได้รับอนุญาตจากคุณครูแต่ละท่านแล้วเท่านั้น',
       'common.delete': 'ลบ', 'common.cancel': 'ยกเลิก', 'common.save': 'บันทึก', 'common.confirmDel': 'ต้องการลบใช่ไหม?',
       'footer.local': 'โน้ตของคุณบันทึกไว้ในเบราว์เซอร์นี้เท่านั้น', 'footer.admin': 'สำหรับคุณครู', 'footer.export': 'สำรองข้อมูล', 'footer.import': 'กู้คืน',
       'io.done': 'ดาวน์โหลดไฟล์สำรองแล้ว', 'io.restored': 'กู้คืนข้อมูลแล้ว', 'io.bad': 'ไฟล์นี้ไม่ใช่ไฟล์สำรองที่ถูกต้อง',
@@ -384,72 +382,29 @@
   });
   $('#calClear').addEventListener('click', () => { localStorage.removeItem(KEY('calendar')); $('#calUrl').value = ''; renderCalendar(); });
 
-  // ---------- Students gallery ----------
-  const roster = Array.isArray(window.BDN_STUDENTS) ? window.BDN_STUDENTS : [];
-  let localStudents = load('students', []);
+  // ---------- Teachers gallery (data in js/teachers.js) ----------
+  const teachers = Array.isArray(window.BDN_TEACHERS) ? window.BDN_TEACHERS : [];
   const PALETTE = ['#5798d7', '#9aa43a', '#3a79b8', '#7a8a2a', '#4f86c6', '#6d8fb3'];
-  const initials = (n) => (n || '?').trim().slice(0, 2).toUpperCase();
+  const initials = (n) => (n || '?').trim().replace(/^(teacher|kru|ครู)\s*/i, '').slice(0, 2).toUpperCase();
   const colorFor = (n) => PALETTE[[...(n || '')].reduce((a, c) => a + c.charCodeAt(0), 0) % PALETTE.length];
+  const pick = (v) => (v && typeof v === 'object' ? (v[lang] || v.en || '') : (v || ''));
 
-  function studentCard(s, isLocal) {
-    const photo = s.photo ? `<img src="${esc(s.photo)}" alt="${esc(s.nickname)}" loading="lazy" onerror="this.remove()" />` : '';
-    const badge = s.placeholder ? `<span class="badge">${t('stu.placeholder')}</span>` : (isLocal ? `<span class="badge">${t('stu.local')}</span>` : '');
-    return `<div class="stu" ${isLocal ? `data-id="${s.id}"` : ''}>
-      ${badge}
-      ${isLocal ? `<button class="del-btn" aria-label="${t('common.delete')}">✕</button>` : ''}
-      <div class="avatar" style="--c:${colorFor(s.nickname)}">${photo}<span>${esc(initials(s.nickname))}</span></div>
-      <div class="nick">${esc(s.nickname)}</div>
-      ${s.no ? `<div class="no">${t('stu.noLabel')} ${esc(s.no)}</div>` : ''}
+  function teacherCard(x) {
+    const name = pick(x.name); const role = pick(x.role);
+    const photo = x.photo ? `<img src="${esc(x.photo)}" alt="${esc(name)}" loading="lazy" onerror="this.nextElementSibling.style.display='';this.remove()" />` : '';
+    return `<div class="stu">
+      ${x.placeholder ? `<span class="badge">${t('tea.placeholder')}</span>` : ''}
+      <div class="avatar" style="--c:${colorFor(name)}">${photo}<span${photo ? ' style="display:none"' : ''}>${esc(initials(name))}</span></div>
+      <div class="nick">${esc(name)}</div>
+      ${role ? `<div class="no">${esc(role)}</div>` : ''}
     </div>`;
   }
   function renderGallery() {
-    const sortNo = (a, b) => (parseInt(a.no, 10) || 999) - (parseInt(b.no, 10) || 999);
-    $('#gallery').innerHTML =
-      roster.slice().sort(sortNo).map((s) => studentCard(s, false)).join('') +
-      localStudents.slice().sort(sortNo).map((s) => studentCard(s, true)).join('');
-    // hide initials when photo loads
-    $$('#gallery .avatar img').forEach((img) => { img.nextElementSibling && (img.nextElementSibling.style.display = 'none'); });
-  }
-  let pendingPhoto = '';
-  $('#stuAdd').addEventListener('click', () => {
-    pendingPhoto = ''; $('#stuForm').reset(); $('#stuPreview').hidden = true; $('#stuPreviewInit').hidden = false; $('#stuPreviewInit').textContent = '?';
-    $('#stuDialog').showModal();
-  });
-  $('#stuNick').addEventListener('input', (e) => { $('#stuPreviewInit').textContent = initials(e.target.value) || '?'; });
-  $('#stuPhoto').addEventListener('change', (e) => {
-    const f = e.target.files[0]; if (!f) return;
-    resizeImage(f, 320).then((data) => {
-      pendingPhoto = data; $('#stuPreview').src = data; $('#stuPreview').hidden = false; $('#stuPreviewInit').hidden = true;
-    });
-  });
-  $('#stuDialog').addEventListener('close', () => {
-    if ($('#stuDialog').returnValue !== 'save') return;
-    const nickname = $('#stuNick').value.trim(); if (!nickname) return;
-    const next = localStudents.concat([{ id: uid(), nickname, no: $('#stuNo').value.trim(), photo: pendingPhoto }]);
-    if (save('students', next)) { localStudents = next; renderGallery(); }
-  });
-  $('#gallery').addEventListener('click', (e) => {
-    const b = e.target.closest('.del-btn'); if (!b) return;
-    if (!confirm(t('common.confirmDel'))) return;
-    const id = b.closest('.stu').dataset.id;
-    localStudents = localStudents.filter((s) => s.id !== id); save('students', localStudents); renderGallery();
-  });
-  function resizeImage(file, size) {
-    return new Promise((resolve) => {
-      const img = new Image(); const url = URL.createObjectURL(file);
-      img.onload = () => {
-        const c = document.createElement('canvas'); c.width = c.height = size;
-        const side = Math.min(img.width, img.height);
-        c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
-        URL.revokeObjectURL(url); resolve(c.toDataURL('image/jpeg', 0.82));
-      };
-      img.onerror = () => resolve('');
-      img.src = url;
-    });
+    $('#gallery').innerHTML = teachers.map(teacherCard).join('');
   }
 
   // ---------- Backup / restore ----------
-  const BACKUP_KEYS = ['notes', 'schedule', 'quick', 'calendar', 'students', 'lang'];
+  const BACKUP_KEYS = ['notes', 'schedule', 'quick', 'calendar', 'lang'];
   $('#exportBtn').addEventListener('click', () => {
     const data = { app: 'bdn-english-program', version: 1, exported: new Date().toISOString() };
     BACKUP_KEYS.forEach((k) => { data[k] = load(k, null); });

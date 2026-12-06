@@ -1,0 +1,22 @@
+/*
+ * ===== OUR TEACHERS (shown to everyone who opens the site) =====
+ *
+ * How to add real teachers:
+ *   1. Put each photo in the folder  images/teachers/  (e.g. images/teachers/kru-ann.jpg).
+ *      Square photos around 400x400 px work best. Keep each file small (< 200 KB).
+ *   2. Add one entry per teacher below. "name" and "role" can be plain text, or
+ *      { en: "...", th: "..." } to show different text in English and Thai:
+ *        { name: { en: "Teacher Ann", th: "ครูแอน" },
+ *          role: { en: "English", th: "ภาษาอังกฤษ" },
+ *          photo: "images/teachers/kru-ann.jpg" },
+ *   3. Delete the placeholder entries (the ones with placeholder: true).
+ *
+ * PRIVACY: only publish a teacher's photo and name with that teacher's permission.
+ * Leave photo as "" to show initials instead.
+ */
+window.BDN_TEACHERS = [
+  { name: { en: "Teacher A", th: "ครู A" }, role: { en: "Homeroom teacher", th: "ครูประจำชั้น" }, photo: "", placeholder: true },
+  { name: { en: "Teacher B", th: "ครู B" }, role: { en: "English", th: "ภาษาอังกฤษ" }, photo: "", placeholder: true },
+  { name: { en: "Teacher C", th: "ครู C" }, role: { en: "Math", th: "คณิตศาสตร์" }, photo: "", placeholder: true },
+  { name: { en: "Teacher D", th: "ครู D" }, role: { en: "Science", th: "วิทยาศาสตร์" }, photo: "", placeholder: true }
+];
