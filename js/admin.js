@@ -16,12 +16,23 @@
     too_many_attempts: 'Too many wrong tries. Please wait 10 minutes.',
     title_required: 'Please add a title.',
     not_found: 'That announcement no longer exists. Refreshing the list.',
-    bad_image_type: 'Please choose a JPG, PNG or WebP picture.',
-    bad_image: 'That picture could not be read. Try another file.',
-    image_too_large: 'That picture is too large. Try a smaller one.',
+    bad_image_type: 'Please choose a JPG, PNG or WebP picture. / กรุณาเลือกไฟล์รูป JPG, PNG หรือ WebP',
+    bad_image: 'That picture could not be read (iPhone HEIC photos may not work in this browser). Try a JPG or PNG. / อ่านไฟล์รูปนี้ไม่ได้ ลองใช้ไฟล์ JPG หรือ PNG',
+    image_too_large: 'That picture is too large. Try a smaller one. / รูปใหญ่เกินไป ลองใช้รูปที่เล็กลง',
     unknown_action: 'The Apps Script needs updating. Paste the new Code.gs and deploy a new version.'
   };
-  const errText = (e) => ERRORS[e] || 'Something went wrong (' + e + '). Check your connection and try again.';
+  const errText = (e) => {
+    if (ERRORS[e]) return ERRORS[e];
+    const m = String(e || '');
+    if (/permission|authori[sz]|DriveApp|สิทธิ์/i.test(m)) {
+      return 'Picture upload needs Google Drive permission. In Apps Script: run "setup", click Allow, then Deploy → Manage deployments → Edit → New version. / ต้องอนุญาตสิทธิ์ Google Drive: ใน Apps Script ให้รัน setup กดอนุญาต แล้วทำให้ใช้งานได้เป็นเวอร์ชันใหม่ (' + m + ')';
+    }
+    if (/sharing|access denied|setSharing/i.test(m)) {
+      return 'Google Drive would not share the picture publicly. This happens with some school accounts; use a personal Google account for the Apps Script. / Google Drive ไม่อนุญาตให้แชร์รูปแบบสาธารณะ (' + m + ')';
+    }
+    if (m === 'network') return 'Could not reach Apps Script. Check your internet and try again. / เชื่อมต่อ Apps Script ไม่ได้';
+    return 'Something went wrong: ' + m + ' / เกิดข้อผิดพลาด: ' + m;
+  };
 
   let toastTimer;
   function toast(msg) {
