@@ -7,5 +7,5 @@
  * Apps Script (Script properties), never in this website's code.
  */
 window.BDN_CONFIG = {
-  announcementsApi: ''
+  announcementsApi: 'https://script.google.com/macros/s/AKfycbwLwXjZD0WLoVEnLyLLCIpWyPOsXgchnORPsYxd-Dc7k8khxgt3GZWNIyBG7cymE7kfTQ/exec'
 };
