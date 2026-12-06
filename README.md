@@ -34,3 +34,5 @@ The calendar must be shared publicly, or viewers must be signed in to an account
 4. After about a minute the site is live at `https://<your-username>.github.io/bdn-english-program/`.
 
 Note: a public GitHub Pages site can be seen by anyone with the link. Only publish student photos with consent.
+
+Live site: https://thanaphansuansorn.github.io/bdnenglishprogram/
