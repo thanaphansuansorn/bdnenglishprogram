@@ -358,6 +358,9 @@
   setInterval(renderSchedule, 60 * 1000);
 
   // ---------- Google Calendar ----------
+  // Class calendar shown to everyone by default. "Set calendar" saves a personal override in this browser;
+  // "Remove" clears the override and goes back to this default.
+  const DEFAULT_CALENDAR = 'https://calendar.google.com/calendar/embed?src=c_b9aafd0c6e33a338022171d8b5a99721eb82283596c16d8119aa7fc21255271a%40group.calendar.google.com&ctz=Asia%2FBangkok';
   function toEmbedUrl(raw) {
     let u; try { u = new URL(raw.trim()); } catch (e) { return null; }
     if (u.hostname !== 'calendar.google.com') return null;
@@ -370,7 +373,7 @@
     return 'https://calendar.google.com/calendar/embed?src=' + encodeURIComponent(cal);
   }
   function renderCalendar() {
-    const url = load('calendar', '');
+    const url = load('calendar', DEFAULT_CALENDAR);
     const wrap = $('#calWrap');
     if (!url) { wrap.innerHTML = `<div class="cal-empty">📅 ${t('cal.empty')}</div>`; return; }
     const u = new URL(url);
@@ -381,7 +384,7 @@
     if (iframe && iframe.src === u.toString()) return;
     wrap.innerHTML = `<iframe src="${esc(u.toString())}" loading="lazy" title="Google Calendar"></iframe>`;
   }
-  $('#calSetup').addEventListener('click', () => { $('#calForm').classList.toggle('hidden'); $('#calUrl').value = load('calendar', ''); });
+  $('#calSetup').addEventListener('click', () => { $('#calForm').classList.toggle('hidden'); $('#calUrl').value = load('calendar', DEFAULT_CALENDAR); });
   $('#calForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const url = toEmbedUrl($('#calUrl').value);
