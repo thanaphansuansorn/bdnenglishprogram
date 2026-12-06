@@ -28,7 +28,7 @@
       'ann.title': 'Announcement', 'ann.refresh': 'Refresh', 'ann.empty': 'No announcements right now.',
       'ann.notSetup': 'Announcements from teachers will show here once the teacher connects the announcement sheet.',
       'ann.offline': 'Could not reach the announcement board. Showing the last saved copy.', 'ann.loading': 'Loading announcements…',
-      'ann.important': 'Important', 'ann.pinned': 'Pinned', 'ann.posted': 'Posted', 'ann.event': 'Date',
+      'ann.important': 'Important', 'ann.pinned': 'Pinned', 'ann.posted': 'Posted', 'ann.event': 'Date', 'ann.enlarge': 'View larger picture',
       'pomo.title': 'Focus Timer', 'pomo.focus': 'Focus 25', 'pomo.break': 'Break 5', 'pomo.start': 'Start', 'pomo.pause': 'Pause', 'pomo.resume': 'Resume', 'pomo.reset': 'Reset',
       'pomo.labelFocus': 'Time to focus', 'pomo.labelBreak': 'Take a break', 'pomo.doneFocus': 'Great focus! Time for a 5-minute break.', 'pomo.doneBreak': 'Break over. Ready to focus again?',
       'cal.title': 'Class Calendar', 'cal.open': 'Open in Google Calendar ↗', 'cal.add': '+ Add to my Google Calendar', 'cal.ics': 'Download .ics (Apple / Outlook)',
@@ -52,7 +52,7 @@
       'ann.title': 'ประกาศ', 'ann.refresh': 'รีเฟรช', 'ann.empty': 'ยังไม่มีประกาศในตอนนี้',
       'ann.notSetup': 'ประกาศจากคุณครูจะแสดงที่นี่ เมื่อคุณครูเชื่อมต่อชีตประกาศแล้ว',
       'ann.offline': 'เชื่อมต่อกระดานประกาศไม่ได้ กำลังแสดงข้อมูลที่บันทึกไว้ล่าสุด', 'ann.loading': 'กำลังโหลดประกาศ…',
-      'ann.important': 'สำคัญ', 'ann.pinned': 'ปักหมุด', 'ann.posted': 'ประกาศเมื่อ', 'ann.event': 'วันที่',
+      'ann.important': 'สำคัญ', 'ann.pinned': 'ปักหมุด', 'ann.posted': 'ประกาศเมื่อ', 'ann.event': 'วันที่', 'ann.enlarge': 'ดูรูปขนาดใหญ่',
       'pomo.title': 'จับเวลาโฟกัส', 'pomo.focus': 'โฟกัส 25', 'pomo.break': 'พัก 5', 'pomo.start': 'เริ่ม', 'pomo.pause': 'หยุดชั่วคราว', 'pomo.resume': 'ทำต่อ', 'pomo.reset': 'เริ่มใหม่',
       'pomo.labelFocus': 'ได้เวลาโฟกัส', 'pomo.labelBreak': 'พักสักครู่', 'pomo.doneFocus': 'เยี่ยมมาก! พัก 5 นาทีกัน', 'pomo.doneBreak': 'หมดเวลาพัก พร้อมโฟกัสต่อหรือยัง?',
       'cal.title': 'ปฏิทินของห้อง', 'cal.open': 'เปิดใน Google ปฏิทิน ↗', 'cal.add': '+ เพิ่มลงใน Google ปฏิทินของฉัน', 'cal.ics': 'ดาวน์โหลด .ics (Apple / Outlook)',
@@ -120,6 +120,12 @@
   function richText(s) {
     return esc(s).replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"]/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`).replace(/\n/g, '<br>');
   }
+  const safeImg = (u) => (typeof u === 'string' && u.startsWith('https://drive.google.com/') ? u : '');
+  $('#annList').addEventListener('click', (e) => {
+    const b = e.target.closest('.ann-img-btn'); if (!b) return;
+    $('#imgViewImg').src = b.dataset.full; $('#imgView').showModal();
+  });
+  $('#imgView').addEventListener('click', () => $('#imgView').close());
   function renderAnnouncements() {
     const list = $('#annList'); const empty = $('#annEmpty');
     list.innerHTML = announcements.map((a) => `<li class="ann ${a.pinned ? 'pinned' : ''} ${a.priority === 'important' ? 'important' : ''}">
@@ -128,6 +134,7 @@
           ${a.priority === 'important' ? `<span class="tag prio-high">${t('ann.important')}</span>` : ''}
         </div>
         ${a.body ? `<div class="ann-body">${richText(a.body)}</div>` : ''}
+        ${safeImg(a.imageUrl) ? `<button class="ann-img-btn" data-full="${esc(safeImg(a.imageUrl).replace('sz=w1600', 'sz=w2400'))}" aria-label="${t('ann.enlarge')}"><img class="ann-img" src="${esc(safeImg(a.imageUrl))}" alt="" loading="lazy" referrerpolicy="no-referrer" /></button>` : ''}
         <div class="task-meta">
           ${a.eventDate ? `<span class="tag" style="--c:var(--blue)">📅 ${t('ann.event')} ${fmtDate(a.eventDate)}</span>` : ''}
           <span>${t('ann.posted')} ${fmtDateTime(a.created)}</span>

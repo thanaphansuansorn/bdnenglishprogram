@@ -17,7 +17,10 @@
  */
 
 var SHEET_NAME = 'Announcements';
-var HEADERS = ['id', 'title', 'body', 'priority', 'pinned', 'eventDate', 'created', 'updated'];
+var HEADERS = ['id', 'title', 'body', 'priority', 'pinned', 'eventDate', 'created', 'updated', 'imageId'];
+var IMAGE_FOLDER_NAME = 'BDN Announcement Images';
+var IMAGE_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+var MAX_IMAGE_BYTES = 3 * 1024 * 1024; // 3 MB after the admin page shrinks it
 var MAX_TITLE = 140;
 var MAX_BODY = 4000;
 var CACHE_KEY = 'announcements_v1';
@@ -37,6 +40,7 @@ function setup() {
   var rs = getReportSheet_();
   rs.getRange(1, 1, 1, REPORT_HEADERS.length).setValues([REPORT_HEADERS]).setFontWeight('bold');
   rs.setFrozenRows(1);
+  imageFolder_(); // creates the picture folder and asks for Drive permission
   if (!PropertiesService.getScriptProperties().getProperty('ADMIN_PASSCODE')) {
     throw new Error('Add ADMIN_PASSCODE in Project Settings → Script properties, then run setup again.');
   }
@@ -117,7 +121,8 @@ function rowToItem_(r) {
     id: String(r[0]), title: String(r[1]), body: String(r[2]),
     priority: r[3] === 'important' ? 'important' : 'normal',
     pinned: r[4] === true || String(r[4]).toUpperCase() === 'TRUE',
-    eventDate: toIsoDate_(r[5]), created: toIso_(r[6]), updated: toIso_(r[7])
+    eventDate: toIsoDate_(r[5]), created: toIso_(r[6]), updated: toIso_(r[7]),
+    imageUrl: r[8] ? imageUrl_(String(r[8])) : ''
   };
 }
 
@@ -139,9 +144,10 @@ function create_(item) {
   var c = clean_(item);
   var now = new Date().toISOString();
   var id = Utilities.getUuid().slice(0, 8);
+  var imageId = item.image ? saveImage_(item.image, id) : '';
   // Leading apostrophe keeps Sheets from turning text into formulas or dates.
-  getSheet_().appendRow([id, safe_(c.title), safe_(c.body), c.priority, c.pinned, c.eventDate ? "'" + c.eventDate : '', now, now]);
-  return { id: id, title: c.title, body: c.body, priority: c.priority, pinned: c.pinned, eventDate: c.eventDate, created: now, updated: now };
+  getSheet_().appendRow([id, safe_(c.title), safe_(c.body), c.priority, c.pinned, c.eventDate ? "'" + c.eventDate : '', now, now, imageId]);
+  return { id: id, title: c.title, body: c.body, priority: c.priority, pinned: c.pinned, eventDate: c.eventDate, created: now, updated: now, imageUrl: imageId ? imageUrl_(imageId) : '' };
 }
 
 function update_(id, item) {
@@ -151,10 +157,60 @@ function update_(id, item) {
   var now = new Date().toISOString();
   sheet.getRange(row, 2, 1, 5).setValues([[safe_(c.title), safe_(c.body), c.priority, c.pinned, c.eventDate ? "'" + c.eventDate : '']]);
   sheet.getRange(row, 8).setValue(now);
+  // Picture: a new upload replaces the old one; removeImage deletes it; otherwise it stays.
+  if (item.image || item.removeImage) {
+    var oldId = String(sheet.getRange(row, 9).getValue() || '');
+    var newId = item.image ? saveImage_(item.image, id) : '';
+    sheet.getRange(row, 9).setValue(newId);
+    if (oldId) trashImage_(oldId);
+  }
   return rowToItem_(sheet.getRange(row, 1, 1, HEADERS.length).getValues()[0]);
 }
 
-function remove_(id) { getSheet_().deleteRow(findRow_(id)); }
+function remove_(id) {
+  var sheet = getSheet_();
+  var row = findRow_(id);
+  var imageId = String(sheet.getRange(row, 9).getValue() || '');
+  sheet.deleteRow(row);
+  if (imageId) trashImage_(imageId);
+}
+
+// ---------- Pictures (saved in a Drive folder, viewable by anyone with the link) ----------
+function imageFolder_() {
+  var props = PropertiesService.getScriptProperties();
+  var fid = props.getProperty('IMAGE_FOLDER_ID');
+  if (fid) { try { return DriveApp.getFolderById(fid); } catch (e) { /* folder was deleted: make a new one */ } }
+  var folder = DriveApp.createFolder(IMAGE_FOLDER_NAME);
+  props.setProperty('IMAGE_FOLDER_ID', folder.getId());
+  return folder;
+}
+
+function saveImage_(img, announcementId) {
+  var mime = String(img.mime || '');
+  if (!IMAGE_TYPES[mime]) throw new Error('bad_image_type');
+  var bytes;
+  try { bytes = Utilities.base64Decode(String(img.data || '').replace(/^data:[^,]*,/, '')); } catch (e) { throw new Error('bad_image'); }
+  if (!bytes.length) throw new Error('bad_image');
+  if (bytes.length > MAX_IMAGE_BYTES) throw new Error('image_too_large');
+  // Check the file really is that kind of picture (magic bytes), not just labelled as one.
+  var b = function (i) { return (bytes[i] + 256) % 256; };
+  var ok = (mime === 'image/jpeg' && b(0) === 0xFF && b(1) === 0xD8) ||
+           (mime === 'image/png' && b(0) === 0x89 && b(1) === 0x50 && b(2) === 0x4E && b(3) === 0x47) ||
+           (mime === 'image/webp' && b(8) === 0x57 && b(9) === 0x45 && b(10) === 0x42 && b(11) === 0x50);
+  if (!ok) throw new Error('bad_image');
+  var name = 'announcement-' + announcementId + '-' + Date.now() + '.' + IMAGE_TYPES[mime];
+  var file = imageFolder_().createFile(Utilities.newBlob(bytes, mime, name));
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  return file.getId();
+}
+
+function trashImage_(fileId) {
+  try { DriveApp.getFileById(fileId).setTrashed(true); } catch (e) { /* already gone */ }
+}
+
+function imageUrl_(fileId) {
+  return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(fileId) + '&sz=w1600';
+}
 
 function findRow_(id) {
   var sheet = getSheet_();

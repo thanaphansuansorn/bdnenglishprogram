@@ -15,7 +15,11 @@
     wrong_passcode: 'Wrong passcode.',
     too_many_attempts: 'Too many wrong tries. Please wait 10 minutes.',
     title_required: 'Please add a title.',
-    not_found: 'That announcement no longer exists. Refreshing the list.'
+    not_found: 'That announcement no longer exists. Refreshing the list.',
+    bad_image_type: 'Please choose a JPG, PNG or WebP picture.',
+    bad_image: 'That picture could not be read. Try another file.',
+    image_too_large: 'That picture is too large. Try a smaller one.',
+    unknown_action: 'The Apps Script needs updating. Paste the new Code.gs and deploy a new version.'
   };
   const errText = (e) => ERRORS[e] || 'Something went wrong (' + e + '). Check your connection and try again.';
 
@@ -115,6 +119,7 @@
           ${a.priority === 'important' ? '<span class="tag prio-high">Important</span>' : ''}
         </div>
         ${a.body ? `<div class="ann-body">${esc(a.body).replace(/\n/g, '<br>')}</div>` : ''}
+        ${a.imageUrl ? `<img class="ann-img" src="${esc(a.imageUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer" />` : ''}
         <div class="task-meta">
           ${a.eventDate ? `<span class="tag" style="--c:var(--blue)">📅 ${fmt(a.eventDate + 'T00:00:00')}</span>` : ''}
           <span>Posted ${fmt(a.created, true)}${a.updated && a.updated !== a.created ? ' · edited ' + fmt(a.updated, true) : ''}</span>
@@ -128,11 +133,53 @@
   }
 
   // ---------- Create / edit ----------
+  // ---------- Picture: shrink in the browser, send as JPEG ----------
+  let pendingImage = null;   // { data, mime } to upload
+  let removeImage = false;   // when editing: delete the current picture
+  function shrinkImage(file, maxSide) {
+    return new Promise((resolve, reject) => {
+      const img = new Image(); const url = URL.createObjectURL(file);
+      img.onload = () => {
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+        const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        let data = c.toDataURL('image/jpeg', 0.85);
+        if (data.length > 3.5e6) data = c.toDataURL('image/jpeg', 0.7);
+        resolve(data);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('bad_image')); };
+      img.src = url;
+    });
+  }
+  function showImage(src, info) {
+    const prev = $('#fImgPreview');
+    prev.classList.toggle('hidden', !src); if (src) prev.src = src; else prev.removeAttribute('src');
+    $('#fImgRemove').classList.toggle('hidden', !src);
+    $('#fImgLabel').textContent = src ? 'Change picture' : 'Add picture';
+    $('#fImgInfo').textContent = info || '';
+  }
+  $('#fImage').addEventListener('change', (e) => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    if (!/^image\//.test(f.type)) { $('#formError').textContent = errText('bad_image_type'); return; }
+    $('#fImgInfo').textContent = 'Preparing picture…';
+    shrinkImage(f, 1600).then((data) => {
+      pendingImage = { data, mime: 'image/jpeg' }; removeImage = false;
+      showImage(data, Math.round(data.length * 0.75 / 1024) + ' KB, ready to upload');
+    }).catch(() => { $('#fImgInfo').textContent = ''; $('#formError').textContent = errText('bad_image'); });
+  });
+  $('#fImgRemove').addEventListener('click', () => { pendingImage = null; removeImage = !!editingId; showImage('', removeImage ? 'Picture will be removed when you save' : ''); });
+
   function formItem() {
-    return { title: $('#fTitle').value, body: $('#fBody').value, eventDate: $('#fDate').value, priority: $('#fPriority').value, pinned: $('#fPinned').checked };
+    const item = { title: $('#fTitle').value, body: $('#fBody').value, eventDate: $('#fDate').value, priority: $('#fPriority').value, pinned: $('#fPinned').checked };
+    if (pendingImage) item.image = pendingImage;
+    else if (removeImage) item.removeImage = true;
+    return item;
   }
   function resetForm() {
     editingId = null; $('#annForm').reset(); $('#formError').textContent = '';
+    pendingImage = null; removeImage = false; showImage('');
     $('#formTitle').textContent = 'New announcement'; $('#saveBtn').textContent = 'Post announcement';
     $('#cancelEdit').classList.add('hidden');
   }
@@ -140,9 +187,10 @@
   $('#annForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const btn = $('#saveBtn'); btn.disabled = true; $('#formError').textContent = '';
+    btn.textContent = pendingImage ? 'Uploading…' : btn.textContent;
     const req = editingId ? call('update', { id: editingId, item: formItem() }) : call('create', { item: formItem() });
     req.then((d) => {
-      btn.disabled = false;
+      btn.disabled = false; btn.textContent = editingId ? 'Save changes' : 'Post announcement';
       if (!d.ok) { $('#formError').textContent = errText(d.error); if (d.error === 'not_found') refresh(); return; }
       toast(editingId ? 'Announcement updated' : 'Announcement posted'); resetForm(); refresh();
     });
@@ -155,12 +203,13 @@
       editingId = id;
       $('#fTitle').value = a.title; $('#fBody').value = a.body; $('#fDate').value = a.eventDate || '';
       $('#fPriority').value = a.priority; $('#fPinned').checked = a.pinned;
+      pendingImage = null; removeImage = false; showImage(a.imageUrl || '');
       $('#formTitle').textContent = 'Edit announcement'; $('#saveBtn').textContent = 'Save changes';
       $('#cancelEdit').classList.remove('hidden');
       $('#annForm').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#fTitle').focus();
     } else if (b.dataset.act === 'pin') {
       b.disabled = true;
-      call('update', { id, item: Object.assign({}, a, { pinned: !a.pinned }) }).then((d) => { if (!d.ok) toast(errText(d.error)); refresh(); });
+      call('update', { id, item: { title: a.title, body: a.body, eventDate: a.eventDate, priority: a.priority, pinned: !a.pinned } }).then((d) => { if (!d.ok) toast(errText(d.error)); refresh(); });
     } else if (b.dataset.act === 'delete') {
       if (!confirm('Delete “' + a.title + '”? This cannot be undone.')) return;
       b.disabled = true;

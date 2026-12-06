@@ -84,6 +84,15 @@
           <label class="tiny muted">Priority
             <select id="fPriority"><option value="normal">Normal</option><option value="important">Important</option></select>
           </label>
+          <div class="full img-field">
+            <div class="row-gap">
+              <label class="btn file-btn">🖼️ <span id="fImgLabel">Add picture</span><input type="file" id="fImage" accept="image/*" hidden /></label>
+              <button class="btn danger hidden" type="button" id="fImgRemove">Remove picture</button>
+              <span class="tiny muted" id="fImgInfo"></span>
+            </div>
+            <img id="fImgPreview" class="img-preview hidden" alt="Picture preview" />
+            <p class="tiny muted" style="margin:6px 0 0">JPG, PNG or WebP, any size (it is shrunk automatically). ⚠️ Do not post photos of students without permission from the student and their parents.</p>
+          </div>
           <label class="check full"><input type="checkbox" id="fPinned" /> Pin to the top</label>
           <div class="full row-gap">
             <button class="btn btn-primary" type="submit" id="saveBtn">Post announcement</button>

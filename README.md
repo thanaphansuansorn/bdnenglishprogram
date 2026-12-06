@@ -46,6 +46,7 @@ Students and parents can only read announcements and send private messages. Teac
 7. Open `https://thanaphansuansorn.github.io/bdnenglishprogram/admin.html`, sign in with the passcode, and post.
 
 To change the passcode, edit the `ADMIN_PASSCODE` script property (no redeploy needed).
+Pictures attached to announcements are saved in a Drive folder called "BDN Announcement Images" (viewable by anyone with the link). Deleting or replacing a picture moves the old file to Drive trash.
 If you change `Code.gs` later (paste the new version over the old one, then run `setup` again), use **Deploy → Manage deployments → Edit → Version: New version** so the URL stays the same.
 After 10 wrong passcode tries, sign-in is locked for 10 minutes.
 

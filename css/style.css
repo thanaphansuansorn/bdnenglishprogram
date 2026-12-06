@@ -359,3 +359,13 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible, .chip:focus-visib
 .hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
 .report-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: .78rem; color: var(--muted); }
 .ann.unread { border-left-color: var(--purple); }
+
+/* ===== Announcement pictures ===== */
+.ann-img-btn { padding: 0; border: 0; background: none; cursor: zoom-in; align-self: flex-start; max-width: 100%; }
+.ann-img { display: block; max-width: 100%; max-height: 420px; border-radius: var(--radius-sm); object-fit: contain; background: var(--surface); }
+.img-preview { display: block; max-width: 100%; max-height: 260px; margin-top: 10px; border-radius: var(--radius-sm); }
+.file-btn { cursor: pointer; }
+.img-view { border: 0; padding: 0; background: transparent; max-width: 95vw; max-height: 95vh; cursor: zoom-out; }
+.img-view::backdrop { background: rgba(0, 0, 0, .8); }
+.img-view img { display: block; max-width: 95vw; max-height: 92vh; border-radius: 8px; }
+.ann > .ann-img { align-self: flex-start; }
