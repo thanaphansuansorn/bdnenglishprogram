@@ -20,6 +20,7 @@ Use **Back up data / Restore** in the footer to move data to another device.
 - `js/config.js` – site settings (the announcements web app URL)
 - `admin.html`, `js/admin.js` – teacher admin page (dashboard + manage announcements)
 - `apps-script/Code.gs` – Google Apps Script backend for announcements (paste into Apps Script, not served by the site)
+- `js/timetable.js` – the class timetable (read-only for everyone)
 - `js/teachers.js` – the "Our Teachers" list everyone sees
 - `images/teachers/` – put teacher photos here
 
@@ -49,6 +50,12 @@ To change the passcode, edit the `ADMIN_PASSCODE` script property (no redeploy n
 Pictures attached to announcements are saved in a Drive folder called "BDN Announcement Images" (viewable by anyone with the link). Deleting or replacing a picture moves the old file to Drive trash.
 If you change `Code.gs` later (paste the new version over the old one, then run `setup` again), use **Deploy → Manage deployments → Edit → Version: New version** so the URL stays the same.
 After 10 wrong passcode tries, sign-in is locked for 10 minutes.
+
+## Update the timetable (each semester)
+Edit `js/timetable.js`: change `title`, then each day's periods (`1` = Monday … `5` = Friday).
+Each period is `{ code, name, teacher, room }`; leave a period number out if it's empty.
+Period times are in `periods`; lunch is set by `lunch.period`. Commit, and the site updates in a minute or two.
+Today's row and the current period are highlighted automatically (Thailand time).
 
 ## Class Google Calendar
 Set `calendarId` in `js/config.js` (Google Calendar → Settings → the calendar → "Integrate calendar" → Calendar ID).

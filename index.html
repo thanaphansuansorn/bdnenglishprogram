@@ -28,6 +28,7 @@
       </a>
       <nav class="nav" id="nav">
         <a href="#announcements" data-i18n="nav.ann">Announcement</a>
+        <a href="#timetable" data-i18n="nav.timetable">Timetable</a>
         <a href="#calendar" data-i18n="nav.calendar">Calendar</a>
         <a href="#report" data-i18n="nav.report">Report</a>
         <a href="#focus" data-i18n="nav.focus">Focus</a>
@@ -79,6 +80,17 @@
         </div>
         <ul class="ann-list" id="annList"></ul>
         <p class="empty" id="annEmpty" data-i18n="ann.empty">No announcements right now.</p>
+      </section>
+
+      <!-- ============ TIMETABLE (data in js/timetable.js) ============ -->
+      <section class="card span-2" id="timetable">
+        <div class="card-head">
+          <h2><span class="dot dot-green"></span><span data-i18n="tt.title">Class Timetable</span></h2>
+          <span class="tiny muted" id="ttNow"></span>
+        </div>
+        <p class="tiny muted tt-sub" id="ttSub"></p>
+        <div class="tt-scroll"><table class="tt-table" id="ttTable"></table></div>
+        <div class="tt-days" id="ttDays"></div>
       </section>
 
       <!-- ============ CALENDAR ============ -->
@@ -166,6 +178,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/config.js?v=202612061019"></script>
+  <script src="js/timetable.js?v=1"></script>
   <script src="js/teachers.js?v=202612061019"></script>
   <script src="js/app.js?v=202612061019"></script>
 </body>

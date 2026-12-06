@@ -20,7 +20,7 @@
   // ---------- i18n ----------
   const I18N = {
     en: {
-      'nav.ann': 'Announcement', 'nav.calendar': 'Calendar', 'nav.report': 'Report', 'nav.focus': 'Focus', 'nav.teachers': 'Teachers',
+      'nav.ann': 'Announcement', 'nav.timetable': 'Timetable', 'nav.calendar': 'Calendar', 'nav.report': 'Report', 'nav.focus': 'Focus', 'nav.teachers': 'Teachers',
       'hero.eyebrow': 'Grade 7 · English Program', 'hero.title': 'Welcome to your study hub',
       'hero.sub': 'Read class announcements, check the class calendar, send a private message to your teacher and check your grades, all in one place.',
       'hero.grades': 'Open Grade Tracker', 'hero.gradesNote': 'Sign in with your school (bodindechanon.ac.th) Google account.',
@@ -31,6 +31,9 @@
       'ann.important': 'Important', 'ann.pinned': 'Pinned', 'ann.posted': 'Posted', 'ann.event': 'Date', 'ann.enlarge': 'View larger picture',
       'pomo.title': 'Focus Timer', 'pomo.focus': 'Focus 25', 'pomo.break': 'Break 5', 'pomo.start': 'Start', 'pomo.pause': 'Pause', 'pomo.resume': 'Resume', 'pomo.reset': 'Reset',
       'pomo.labelFocus': 'Time to focus', 'pomo.labelBreak': 'Take a break', 'pomo.doneFocus': 'Great focus! Time for a 5-minute break.', 'pomo.doneBreak': 'Break over. Ready to focus again?',
+      'tt.title': 'Class Timetable', 'tt.day': 'Day / Time', 'tt.period': 'Period', 'tt.now': 'Now', 'tt.today': 'Today', 'tt.room': 'Room', 'tt.free': 'No class',
+      'tt.nowIs': 'Now: ', 'tt.next': 'Next: ', 'tt.done': 'Classes are over for today', 'tt.weekend': 'No classes today 🎉',
+      'tt.days': ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
       'cal.title': 'Class Calendar', 'cal.open': 'Open in Google Calendar ↗', 'cal.add': '+ Add to my Google Calendar', 'cal.ics': 'Download .ics (Apple / Outlook)',
       'cal.subscribe': 'Subscribe on iPhone / Mac',
       'cal.help': 'Adding the calendar keeps it up to date automatically. The .ics file is a one-time copy.',
@@ -44,7 +47,7 @@
       'footer.admin': 'Teacher login', 'err.storage': 'Storage is full.'
     },
     th: {
-      'nav.ann': 'ประกาศ', 'nav.calendar': 'ปฏิทิน', 'nav.report': 'แจ้งคุณครู', 'nav.focus': 'จับเวลา', 'nav.teachers': 'คุณครู',
+      'nav.ann': 'ประกาศ', 'nav.timetable': 'ตารางเรียน', 'nav.calendar': 'ปฏิทิน', 'nav.report': 'แจ้งคุณครู', 'nav.focus': 'จับเวลา', 'nav.teachers': 'คุณครู',
       'hero.eyebrow': 'มัธยมศึกษาปีที่ 1 · English Program', 'hero.title': 'ยินดีต้อนรับสู่พื้นที่การเรียนของคุณ',
       'hero.sub': 'อ่านประกาศของห้อง ดูปฏิทินของห้อง ส่งข้อความลับถึงคุณครู และดูคะแนนได้ในที่เดียว',
       'hero.grades': 'เปิดระบบติดตามคะแนน', 'hero.gradesNote': 'เข้าสู่ระบบด้วยบัญชี Google ของโรงเรียน (bodindechanon.ac.th)',
@@ -55,6 +58,9 @@
       'ann.important': 'สำคัญ', 'ann.pinned': 'ปักหมุด', 'ann.posted': 'ประกาศเมื่อ', 'ann.event': 'วันที่', 'ann.enlarge': 'ดูรูปขนาดใหญ่',
       'pomo.title': 'จับเวลาโฟกัส', 'pomo.focus': 'โฟกัส 25', 'pomo.break': 'พัก 5', 'pomo.start': 'เริ่ม', 'pomo.pause': 'หยุดชั่วคราว', 'pomo.resume': 'ทำต่อ', 'pomo.reset': 'เริ่มใหม่',
       'pomo.labelFocus': 'ได้เวลาโฟกัส', 'pomo.labelBreak': 'พักสักครู่', 'pomo.doneFocus': 'เยี่ยมมาก! พัก 5 นาทีกัน', 'pomo.doneBreak': 'หมดเวลาพัก พร้อมโฟกัสต่อหรือยัง?',
+      'tt.title': 'ตารางเรียน', 'tt.day': 'วัน/เวลา', 'tt.period': 'คาบที่', 'tt.now': 'ตอนนี้', 'tt.today': 'วันนี้', 'tt.room': 'ห้อง', 'tt.free': 'ไม่มีคาบเรียน',
+      'tt.nowIs': 'ตอนนี้: ', 'tt.next': 'ถัดไป: ', 'tt.done': 'วันนี้เรียนครบแล้ว', 'tt.weekend': 'วันนี้ไม่มีเรียน 🎉',
+      'tt.days': ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'],
       'cal.title': 'ปฏิทินของห้อง', 'cal.open': 'เปิดใน Google ปฏิทิน ↗', 'cal.add': '+ เพิ่มลงใน Google ปฏิทินของฉัน', 'cal.ics': 'ดาวน์โหลด .ics (Apple / Outlook)',
       'cal.subscribe': 'ติดตามบน iPhone / Mac',
       'cal.help': 'การเพิ่มปฏิทินจะอัปเดตให้อัตโนมัติ ส่วนไฟล์ .ics เป็นสำเนาครั้งเดียว',
@@ -77,7 +83,7 @@
     $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
     $$('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
     $('#langToggle').textContent = lang === 'en' ? 'TH' : 'EN';
-    renderDate(); renderAnnouncements(); renderCalendar(); renderGallery(); renderPomo();
+    renderDate(); renderAnnouncements(); renderTimetable(); renderCalendar(); renderGallery(); renderPomo();
   }
   $('#langToggle').addEventListener('click', () => { lang = lang === 'en' ? 'th' : 'en'; save('lang', lang); applyLang(); });
 
@@ -212,6 +218,78 @@
       });
     } catch (e) { /* audio not available */ }
   }
+
+  // ---------- Timetable (read-only, data in js/timetable.js) ----------
+  const TT = window.BDN_TIMETABLE;
+  const toMin = (hm) => { const [h, m] = hm.split(':').map(Number); return h * 60 + m; };
+  function bangkokNow() { // timetable times are Thailand time, whatever the viewer's device says
+    const d = new Date(Date.now() + 7 * 3600e3);
+    return { day: d.getUTCDay(), min: d.getUTCHours() * 60 + d.getUTCMinutes() };
+  }
+  function ttCell(c) {
+    if (!c) return '';
+    return `${c.code ? `<span class="tt-code">${esc(c.code)}</span>` : ''}<span class="tt-name">${esc(c.name || '')}</span>` +
+      `${c.teacher ? `<span class="tt-teacher">${esc(c.teacher)}</span>` : ''}${c.room ? `<span class="tt-room">${esc(c.room)}</span>` : ''}`;
+  }
+  const ttLabel = (c) => (c ? [c.code, c.name].filter(Boolean).join(' ') : '');
+  function renderTimetable() {
+    if (!TT) { $('#timetable').classList.add('hidden'); return; }
+    const now = bangkokNow(); const isSchoolDay = now.day >= 1 && now.day <= 5;
+    const inSlot = (start, end) => isSchoolDay && now.min >= toMin(start) && now.min < toMin(end);
+    const days = [1, 2, 3, 4, 5]; const dn = t('tt.days'); const lunchN = TT.lunch && TT.lunch.period;
+    $('#ttSub').textContent = TT.title ? (TT.title[lang] || TT.title.en) : '';
+
+    // Desktop table
+    let h = `<thead><tr><th class="tt-corner">${t('tt.day')}</th>` +
+      `<th class="${inSlot(TT.homeroom.start, TT.homeroom.end) ? 'tt-now-col' : ''}"><span class="tt-time">${TT.homeroom.start}–${TT.homeroom.end}</span>${esc(TT.homeroom[lang] || TT.homeroom.en)}</th>` +
+      TT.periods.map((p) => `<th class="${inSlot(p.start, p.end) ? 'tt-now-col' : ''}"><span class="tt-time">${p.start}–${p.end}</span>${t('tt.period')} ${p.n}</th>`).join('') + '</tr></thead><tbody>';
+    days.forEach((d, i) => {
+      const today = isSchoolDay && d === now.day; const cells = TT.days[d] || {};
+      h += `<tr class="${today ? 'tt-today' : ''}"><th scope="row">${esc(dn[d])}${today ? `<small>${t('tt.today')}</small>` : ''}</th>`;
+      h += `<td class="tt-homeroom ${today && inSlot(TT.homeroom.start, TT.homeroom.end) ? 'tt-now' : ''}">${esc(TT.homeroom[lang] || TT.homeroom.en)}</td>`;
+      for (let k = 0; k < TT.periods.length; k++) {
+        const p = TT.periods[k];
+        if (p.n === lunchN) {
+          if (i === 0) h += `<td class="tt-lunch" rowspan="${days.length}"><span>${esc(TT.lunch[lang] || TT.lunch.en)}</span></td>`;
+          continue;
+        }
+        const c = cells[p.n]; const span = (c && c.span) || 1;
+        const end = TT.periods[Math.min(k + span - 1, TT.periods.length - 1)].end;
+        const nowHere = today && inSlot(p.start, end);
+        h += `<td${span > 1 ? ` colspan="${span}"` : ''} class="${c ? (c.code ? '' : 'tt-plain') : 'tt-empty'} ${nowHere ? 'tt-now' : ''}">${ttCell(c)}${nowHere ? `<span class="tt-badge">${t('tt.now')}</span>` : ''}</td>`;
+        k += span - 1;
+      }
+      h += '</tr>';
+    });
+    $('#ttTable').innerHTML = h + '</tbody>';
+
+    // Phone view: one card per day, today opened
+    const openDay = isSchoolDay ? now.day : 1;
+    $('#ttDays').innerHTML = days.map((d) => {
+      const today = isSchoolDay && d === now.day; const cells = TT.days[d] || {};
+      const rows = [`<li class="${today && inSlot(TT.homeroom.start, TT.homeroom.end) ? 'tt-now' : ''}"><span class="tt-time">${TT.homeroom.start}–${TT.homeroom.end}</span><div>${esc(TT.homeroom[lang] || TT.homeroom.en)}</div></li>`];
+      TT.periods.forEach((p) => {
+        const c = cells[p.n]; const nowHere = today && inSlot(p.start, p.end);
+        if (p.n === lunchN) rows.push(`<li class="tt-lunch-row ${nowHere ? 'tt-now' : ''}"><span class="tt-time">${p.start}–${p.end}</span><div>🍱 ${esc(TT.lunch[lang] || TT.lunch.en)}</div></li>`);
+        else if (c) rows.push(`<li class="${nowHere ? 'tt-now' : ''}"><span class="tt-time">${p.start}–${p.end}<small>${t('tt.period')} ${p.n}</small></span><div>${ttCell(c)}${nowHere ? `<span class="tt-badge">${t('tt.now')}</span>` : ''}</div></li>`);
+      });
+      return `<details class="tt-day ${today ? 'tt-today' : ''}" ${d === openDay ? 'open' : ''}><summary>${esc(dn[d])}${today ? ` <small>${t('tt.today')}</small>` : ''}</summary><ul>${rows.join('')}</ul></details>`;
+    }).join('');
+
+    // "Now / Next" line
+    let line = t('tt.weekend');
+    if (isSchoolDay) {
+      const cells = TT.days[now.day] || {};
+      const slots = [{ start: TT.homeroom.start, end: TT.homeroom.end, label: TT.homeroom[lang] || TT.homeroom.en }]
+        .concat(TT.periods.map((p) => ({ start: p.start, end: p.end, label: p.n === lunchN ? (TT.lunch[lang] || TT.lunch.en) : ttLabel(cells[p.n]) })))
+        .filter((x) => x.label);
+      const cur = slots.find((x) => inSlot(x.start, x.end)); const next = slots.find((x) => toMin(x.start) > now.min);
+      line = cur ? t('tt.nowIs') + cur.label + (next ? ' · ' + t('tt.next') + next.label + ' (' + next.start + ')' : '')
+        : next ? t('tt.next') + next.label + ' (' + next.start + ')' : t('tt.done');
+    }
+    $('#ttNow').textContent = line;
+  }
+  setInterval(renderTimetable, 60 * 1000);
 
   // ---------- Class calendar (view + export; the calendar itself is set in js/config.js) ----------
   const CAL_ID = (CONFIG.calendarId || '').trim();
