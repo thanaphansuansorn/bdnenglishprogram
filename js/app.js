@@ -37,12 +37,12 @@
   // ---------- i18n ----------
   const I18N = {
     en: {
-      'nav.tasks': 'Tasks', 'nav.focus': 'Focus', 'nav.notes': 'Notes', 'nav.schedule': 'Schedule', 'nav.calendar': 'Calendar', 'nav.students': 'Students',
+      'nav.tasks': 'Announcement', 'nav.focus': 'Focus', 'nav.notes': 'Notes', 'nav.schedule': 'Schedule', 'nav.calendar': 'Calendar', 'nav.students': 'Students',
       'hero.eyebrow': 'Grade 7 · English Program', 'hero.title': 'Welcome to your study hub',
       'hero.sub': 'Plan your tasks, focus with the timer, keep class notes and check your grades, all in one place. Everything you type saves on this device automatically.',
       'hero.grades': 'Open Grade Tracker', 'hero.gradesNote': 'Sign in with your school (bodindechanon.ac.th) Google account.',
       'hero.open': 'tasks to do', 'hero.done': 'completed', 'hero.pomos': 'focus sessions today',
-      'tasks.title': 'Tasks & Assignments', 'tasks.all': 'All', 'tasks.open': 'To do', 'tasks.doneF': 'Done',
+      'tasks.title': 'Announcement', 'tasks.all': 'All', 'tasks.open': 'To do', 'tasks.doneF': 'Done',
       'tasks.ph': 'What do you need to do?', 'tasks.add': 'Add', 'tasks.empty': 'No tasks here. Nice work! 🎉',
       'tasks.due': 'Due', 'tasks.today': 'Today', 'tasks.tomorrow': 'Tomorrow', 'tasks.late': 'Overdue', 'tasks.nodue': 'No due date',
       'prio.high': 'High', 'prio.medium': 'Medium', 'prio.low': 'Low',
@@ -67,12 +67,12 @@
       'days': ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
     },
     th: {
-      'nav.tasks': 'งาน', 'nav.focus': 'จับเวลา', 'nav.notes': 'สมุดโน้ต', 'nav.schedule': 'ตารางเรียน', 'nav.calendar': 'ปฏิทิน', 'nav.students': 'เพื่อนในห้อง',
+      'nav.tasks': 'ประกาศ', 'nav.focus': 'จับเวลา', 'nav.notes': 'สมุดโน้ต', 'nav.schedule': 'ตารางเรียน', 'nav.calendar': 'ปฏิทิน', 'nav.students': 'เพื่อนในห้อง',
       'hero.eyebrow': 'มัธยมศึกษาปีที่ 1 · English Program', 'hero.title': 'ยินดีต้อนรับสู่พื้นที่การเรียนของคุณ',
       'hero.sub': 'วางแผนงาน จับเวลาอ่านหนังสือ จดโน้ตในห้องเรียน และดูคะแนนได้ในที่เดียว ทุกอย่างที่พิมพ์จะบันทึกในเครื่องนี้อัตโนมัติ',
       'hero.grades': 'เปิดระบบติดตามคะแนน', 'hero.gradesNote': 'เข้าสู่ระบบด้วยบัญชี Google ของโรงเรียน (bodindechanon.ac.th)',
       'hero.open': 'งานที่ต้องทำ', 'hero.done': 'ทำเสร็จแล้ว', 'hero.pomos': 'รอบโฟกัสวันนี้',
-      'tasks.title': 'งานและการบ้าน', 'tasks.all': 'ทั้งหมด', 'tasks.open': 'ยังไม่เสร็จ', 'tasks.doneF': 'เสร็จแล้ว',
+      'tasks.title': 'ประกาศ', 'tasks.all': 'ทั้งหมด', 'tasks.open': 'ยังไม่เสร็จ', 'tasks.doneF': 'เสร็จแล้ว',
       'tasks.ph': 'ต้องทำอะไรบ้าง?', 'tasks.add': 'เพิ่ม', 'tasks.empty': 'ไม่มีงานค้าง เก่งมาก! 🎉',
       'tasks.due': 'ส่ง', 'tasks.today': 'วันนี้', 'tasks.tomorrow': 'พรุ่งนี้', 'tasks.late': 'เลยกำหนด', 'tasks.nodue': 'ไม่มีกำหนดส่ง',
       'prio.high': 'ด่วนมาก', 'prio.medium': 'ปานกลาง', 'prio.low': 'ไม่ด่วน',
