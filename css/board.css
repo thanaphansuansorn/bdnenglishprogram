@@ -16,7 +16,7 @@
   --tape-blue: rgba(87, 152, 215, .38);
   --note-1: #f3f6c9; --note-2: #dcebf8; --note-3: #fde9d4; --note-4: #e8e2fb;
   --note-ink: #1b2d44;
-  --hand: "Mali", "Noto Sans Thai", "Inter", system-ui, sans-serif;
+  --hand: "Mali", "Anuphan", "Nunito", system-ui, sans-serif;
 }
 [data-theme="dark"] {
   --board: #0f1a28;
@@ -129,7 +129,7 @@ body:not(.board-lite) #announcements::before { left: 85%; transform: rotate(3deg
 #annList .ann.important::before { background: radial-gradient(circle at 35% 30%, #fff 0 1.5px, #e2685f 2.5px 60%, #9b3a33 100%); }
 #annList .ann.pinned { grid-column: 1 / -1; background: var(--note-1); }
 #annList .ann .ann-title { font-size: 1.12rem; }
-#annList .ann .ann-body { font-family: "Inter", "Noto Sans Thai", system-ui, sans-serif; }
+#annList .ann .ann-body { font-family: "Nunito", "Anuphan", system-ui, sans-serif; }
 #annList .ann .task-meta, #annList .ann .task-meta span { color: color-mix(in srgb, var(--note-ink) 70%, transparent); }
 #annList .ann .ann-body a { color: #2c5e91; }
 #annList .ann .ann-img { border: 6px solid #fff; border-bottom-width: 18px; border-radius: 2px; box-shadow: 0 2px 6px rgba(0, 0, 0, .18); }
