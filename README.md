@@ -61,7 +61,7 @@ Today's row and the current period are highlighted automatically (Thailand time)
 ## Update the Saturday classes (ตารางเรียนวันเสาร์)
 Edit `js/saturday.js`. Each Saturday is one line in `sessions`, e.g. `{ date: '2026-12-12', classes: ['thai', 'eng'] }`:
 `date` is the Western (ค.ศ.) date (พ.ศ. 2569 = 2026), and `classes` lists the subject for each time slot in `slots`.
-Subjects (name, tag colour, teacher) are set once in `subjects`. The next Saturday class is highlighted automatically
+Subjects (name and tag colour) are set once in `subjects`. The next Saturday class is highlighted automatically
 (Thailand time), and past Saturdays are hidden behind a "Show past classes" button.
 
 ## Class Google Calendar

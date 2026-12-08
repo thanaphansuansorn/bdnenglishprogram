@@ -36,7 +36,7 @@
       'tt.days': ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
       'sat.title': 'Saturday Classes', 'sat.no': 'Class', 'sat.next': 'Next class', 'sat.today': 'Today', 'sat.now': 'Now', 'sat.done': 'Done',
       'sat.nextLine': 'Next Saturday class: ', 'sat.todayLine': 'Saturday class today', 'sat.over': 'All Saturday classes are finished 🎉',
-      'sat.showPast': 'Show past classes', 'sat.hidePast': 'Hide past classes', 'sat.teachers': 'Teachers',
+      'sat.showPast': 'Show past classes', 'sat.hidePast': 'Hide past classes',
       'cal.title': 'Class Calendar', 'cal.open': 'Open in Google Calendar ↗', 'cal.add': '+ Add to my Google Calendar', 'cal.ics': 'Download .ics (Apple / Outlook)',
       'cal.subscribe': 'Subscribe on iPhone / Mac',
       'cal.help': 'Adding the calendar keeps it up to date automatically. The .ics file is a one-time copy.',
@@ -66,7 +66,7 @@
       'tt.days': ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'],
       'sat.title': 'ตารางเรียนวันเสาร์', 'sat.no': 'ครั้งที่', 'sat.next': 'ครั้งถัดไป', 'sat.today': 'วันนี้', 'sat.now': 'ตอนนี้', 'sat.done': 'เรียนแล้ว',
       'sat.nextLine': 'เรียนวันเสาร์ครั้งถัดไป: ', 'sat.todayLine': 'วันนี้มีเรียนวันเสาร์', 'sat.over': 'เรียนวันเสาร์ครบทุกครั้งแล้ว 🎉',
-      'sat.showPast': 'ดูครั้งที่เรียนไปแล้ว', 'sat.hidePast': 'ซ่อนครั้งที่เรียนไปแล้ว', 'sat.teachers': 'คุณครูผู้สอน',
+      'sat.showPast': 'ดูครั้งที่เรียนไปแล้ว', 'sat.hidePast': 'ซ่อนครั้งที่เรียนไปแล้ว',
       'cal.title': 'ปฏิทินของห้อง', 'cal.open': 'เปิดใน Google ปฏิทิน ↗', 'cal.add': '+ เพิ่มลงใน Google ปฏิทินของฉัน', 'cal.ics': 'ดาวน์โหลด .ics (Apple / Outlook)',
       'cal.subscribe': 'ติดตามบน iPhone / Mac',
       'cal.help': 'การเพิ่มปฏิทินจะอัปเดตให้อัตโนมัติ ส่วนไฟล์ .ics เป็นสำเนาครั้งเดียว',
@@ -323,10 +323,6 @@
     const pastCount = sessions.filter(isPast).length;
 
     $('#satSub').textContent = [satPick(SAT.title), satPick(SAT.place)].filter(Boolean).join(' · ');
-    $('#satLegend').innerHTML = `<span class="tiny muted">${t('sat.teachers')}:</span>` + Object.keys(SAT.subjects || {}).map((k) => {
-      const s = SAT.subjects[k];
-      return `<span class="sat-legend-item">${satTag(k)}<span><b>${esc(s.nick || '')}</b>${s.teacher ? ` <span class="muted">${esc(s.teacher)}</span>` : ''}</span></span>`;
-    }).join('');
 
     $('#satList').innerHTML = sessions.map((s, i) => {
       const past = isPast(s); const isNext = s === next; const isToday = s.date === today;
@@ -334,9 +330,9 @@
       const badge = isToday && !past ? t('sat.today') : isNext ? t('sat.next') : past ? t('sat.done') : '';
       const rows = slots.map((sl, k) => {
         const nowHere = isToday && nowMin >= toMin(sl.start) && nowMin < toMin(sl.end);
-        const key = (s.classes || [])[k]; const sub = (SAT.subjects || {})[key];
+        const key = (s.classes || [])[k];
         let row = `<li class="${nowHere ? 'sat-now' : ''}"><span class="tt-time">${sl.start}–${sl.end}</span>${key ? satTag(key) : ''}` +
-          `${sub && sub.nick ? `<span class="sat-teacher">${esc(sub.nick)}</span>` : ''}${nowHere ? `<span class="tt-badge">${t('sat.now')}</span>` : ''}</li>`;
+          `${nowHere ? `<span class="tt-badge">${t('sat.now')}</span>` : ''}</li>`;
         if (k === 0 && SAT.break && slots.length > 1) row += `<li class="sat-break"><span class="tt-time">${SAT.break.start}–${SAT.break.end}</span><span>☕ ${esc(satPick(SAT.break))}</span></li>`;
         return row;
       }).join('');

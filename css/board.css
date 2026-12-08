@@ -149,7 +149,7 @@ body:not(.board-lite) #announcements::before { left: 85%; transform: rotate(3deg
 /* ---------- Saturday classes: index cards ---------- */
 .sat-day { background: var(--paper); box-shadow: 0 1px 3px rgba(27, 45, 68, .1); }
 .sat-next { background: color-mix(in srgb, var(--pistachio) 14%, var(--paper)); }
-.sat-date strong { font-family: var(--hand); font-size: 1.05rem; }
+.sat-date strong { font-family: var(--hand); font-size: 1.3rem; }
 
 /* ---------- Calendar: photo-style frame ---------- */
 .cal-wrap iframe { border: 8px solid #fff; border-radius: 2px; box-shadow: 0 2px 6px rgba(27, 45, 68, .15); }
