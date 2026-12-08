@@ -18,5 +18,5 @@ window.BDN_TEACHERS = [
   { name: { en: "Teacher Thanaphan Suansorn", th: "ครู Thanaphan Suansorn" }, role: { en: "Homeroom Teacher", th: "ครูประจำชั้น" }, photo: "images/teachers/thanaphan.jpg" },
   { name: { en: "Teacher Finelareign Gonzales", th: "ครู Finelareign Gonzales" }, role: { en: "English", th: "ภาษาอังกฤษ" }, photo: "images/teachers/finelareign.jpg" },
   { name: { en: "Teacher Alyssa Lei Acosta", th: "ครู Alyssa Lei Acosta" }, role: { en: "Math", th: "คณิตศาสตร์" }, photo: "images/teachers/alyssa.jpg" },
-  { name: { en: "Teacher D", th: "ครู D" }, role: { en: "Science", th: "วิทยาศาสตร์" }, photo: "", placeholder: true }
+  { name: { en: "Teacher Estephanie E. Yoyongco", th: "ครู Estephanie E. Yoyongco" }, role: { en: "Science", th: "วิทยาศาสตร์" }, photo: "images/teachers/estephanie.jpg" }
 ];
