@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mali:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=202612061050" />
-  <link rel="stylesheet" href="css/board.css?v=3" />
+  <link rel="stylesheet" href="css/style.css?v=202612081000" />
+  <link rel="stylesheet" href="css/board.css?v=4" />
   <script>
     // Apply saved theme before paint to avoid a flash
     (function () {
@@ -41,6 +41,7 @@
       <nav class="nav" id="nav">
         <a href="#announcements" data-i18n="nav.ann">Announcement</a>
         <a href="#timetable" data-i18n="nav.timetable">Timetable</a>
+        <a href="#saturday" data-i18n="nav.sat">Saturday</a>
         <a href="#calendar" data-i18n="nav.calendar">Calendar</a>
         <a href="#report" data-i18n="nav.report">Report</a>
         <a href="#focus" data-i18n="nav.focus">Focus</a>
@@ -103,6 +104,18 @@
         <p class="tiny muted tt-sub" id="ttSub"></p>
         <div class="tt-scroll"><table class="tt-table" id="ttTable"></table></div>
         <div class="tt-days" id="ttDays"></div>
+      </section>
+
+      <!-- ============ SATURDAY CLASSES (data in js/saturday.js) ============ -->
+      <section class="card span-2" id="saturday">
+        <div class="card-head">
+          <h2><span class="dot dot-yellow"></span><span data-i18n="sat.title">Saturday Classes</span></h2>
+          <span class="tiny muted" id="satNext"></span>
+        </div>
+        <p class="tiny muted tt-sub" id="satSub"></p>
+        <div class="sat-legend" id="satLegend"></div>
+        <ol class="sat-list" id="satList"></ol>
+        <button class="btn sat-more" id="satPastToggle" type="button"></button>
       </section>
 
       <!-- ============ CALENDAR ============ -->
@@ -191,7 +204,8 @@
 
   <script src="js/config.js?v=202612061019"></script>
   <script src="js/timetable.js?v=2"></script>
+  <script src="js/saturday.js?v=1"></script>
   <script src="js/teachers.js?v=202612061019"></script>
-  <script src="js/app.js?v=202612061100"></script>
+  <script src="js/app.js?v=202612081000"></script>
 </body>
 </html>

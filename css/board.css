@@ -84,6 +84,7 @@ body:not(.board-lite) #announcements::before { left: 85%; transform: rotate(3deg
 #calendar { --pin: #5798d7; }
 #focus { --pin: #b9c255; }
 #teachers { --pin: #8a6fd1; }
+#saturday { --pin: #d6a21e; }
 
 /* ---------- Gentle tilts (desktop, motion allowed) ---------- */
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
@@ -91,6 +92,7 @@ body:not(.board-lite) #announcements::before { left: 85%; transform: rotate(3deg
   body:not(.board-lite) .hero { transform: rotate(-.4deg); }
   body:not(.board-lite) #announcements { transform: rotate(.25deg); }
   body:not(.board-lite) #timetable { transform: rotate(-.2deg); }
+  body:not(.board-lite) #saturday { transform: rotate(.2deg); }
   body:not(.board-lite) #calendar { transform: rotate(.3deg); }
   body:not(.board-lite) #focus { transform: rotate(-1deg); }
   body:not(.board-lite) #report { transform: rotate(.8deg); }
@@ -143,6 +145,11 @@ body:not(.board-lite) #announcements::before { left: 85%; transform: rotate(3deg
 /* ---------- Timetable on graph paper ---------- */
 .tt-scroll { background: var(--paper); box-shadow: 0 1px 3px rgba(27, 45, 68, .1); }
 .tt-table thead th, .tt-table tbody th { font-family: var(--hand); }
+
+/* ---------- Saturday classes: index cards ---------- */
+.sat-day { background: var(--paper); box-shadow: 0 1px 3px rgba(27, 45, 68, .1); }
+.sat-next { background: color-mix(in srgb, var(--pistachio) 14%, var(--paper)); }
+.sat-date strong { font-family: var(--hand); font-size: 1.05rem; }
 
 /* ---------- Calendar: photo-style frame ---------- */
 .cal-wrap iframe { border: 8px solid #fff; border-radius: 2px; box-shadow: 0 2px 6px rgba(27, 45, 68, .15); }
