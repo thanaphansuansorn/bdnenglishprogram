@@ -208,7 +208,15 @@ body:not(.board-lite) #announcements::before { left: 85%; transform: rotate(3deg
 #focus { --hl: var(--hl-4); }
 #report { --hl: var(--hl-5); }
 #teachers { --hl: var(--hl-3); }
-.hero h1 { background: linear-gradient(transparent 62%, var(--hl-1) 62% 92%, transparent 92%); display: inline; padding: 0 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+/* "Welcome to your study hub": colourful Darumadrop One (Thai falls back to Mali) */
+.hero h1 {
+  font-family: "Darumadrop One", var(--hand); font-weight: 400; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.15; letter-spacing: .01em;
+  background: linear-gradient(90deg, #3a79b8 0%, #8a6fd1 22%, #d0659f 42%, #e08a3f 62%, #c9a11a 80%, #8f9a2c 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(27, 45, 68, .12));
+}
+[data-theme="dark"] .hero h1 { background-image: linear-gradient(90deg, #8fbdea 0%, #b9a6f0 22%, #f08cc0 42%, #f3a96a 62%, #e6cb5a 80%, #c4cc68 100%); filter: none; }
+html[lang="th"] .hero h1 { font-weight: 700; line-height: 1.4; font-size: clamp(1.8rem, 4.2vw, 2.6rem); }
 /* more washi-tape colours */
 body:not(.board-lite) .hero::before { background: repeating-linear-gradient(45deg, rgba(208, 101, 159, .45) 0 8px, rgba(255, 255, 255, .45) 8px 16px); }
 body:not(.board-lite) #timetable::before { background: repeating-linear-gradient(90deg, rgba(224, 138, 63, .5) 0 10px, rgba(255, 230, 190, .5) 10px 20px); }
