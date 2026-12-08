@@ -21,6 +21,7 @@ Use **Back up data / Restore** in the footer to move data to another device.
 - `admin.html`, `js/admin.js` – teacher admin page (dashboard + manage announcements)
 - `apps-script/Code.gs` – Google Apps Script backend for announcements (paste into Apps Script, not served by the site)
 - `js/timetable.js` – the class timetable (read-only for everyone)
+- `js/saturday.js` – the Saturday class schedule (ตารางเรียนวันเสาร์)
 - `js/teachers.js` – the "Our Teachers" list everyone sees
 - `images/teachers/` – put teacher photos here
 
@@ -56,6 +57,12 @@ Edit `js/timetable.js`: change `title`, then each day's periods (`1` = Monday �
 Each period is `{ code, name, teacher, room }`; leave a period number out if it's empty.
 Period times are in `periods`; lunch is set by `lunch.period`. Commit, and the site updates in a minute or two.
 Today's row and the current period are highlighted automatically (Thailand time).
+
+## Update the Saturday classes (ตารางเรียนวันเสาร์)
+Edit `js/saturday.js`. Each Saturday is one line in `sessions`, e.g. `{ date: '2026-12-12', classes: ['thai', 'eng'] }`:
+`date` is the Western (ค.ศ.) date (พ.ศ. 2569 = 2026), and `classes` lists the subject for each time slot in `slots`.
+Subjects (name and tag colour) are set once in `subjects`. The next Saturday class is highlighted automatically
+(Thailand time), and past Saturdays are hidden behind a "Show past classes" button.
 
 ## Class Google Calendar
 Set `calendarId` in `js/config.js` (Google Calendar → Settings → the calendar → "Integrate calendar" → Calendar ID).

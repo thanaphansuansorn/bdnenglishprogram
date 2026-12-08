@@ -20,7 +20,7 @@
   // ---------- i18n ----------
   const I18N = {
     en: {
-      'nav.ann': 'Announcement', 'nav.timetable': 'Timetable', 'nav.calendar': 'Calendar', 'nav.report': 'Report', 'nav.focus': 'Focus', 'nav.teachers': 'Teachers',
+      'nav.ann': 'Announcement', 'nav.timetable': 'Timetable', 'nav.calendar': 'Calendar', 'nav.report': 'Report', 'nav.focus': 'Focus', 'nav.teachers': 'Teachers', 'nav.sat': 'Saturday',
       'hero.eyebrow': 'Grade 7 · English Program', 'hero.title': 'Welcome to your study hub',
       'hero.sub': 'Read class announcements, check the class calendar, send a private message to your teacher and check your grades, all in one place.',
       'hero.grades': 'Open Grade Tracker', 'hero.gradesNote': 'Sign in with your school (bodindechanon.ac.th) Google account.',
@@ -34,6 +34,9 @@
       'tt.title': 'Class Timetable', 'tt.day': 'Day / Time', 'tt.period': 'Period', 'tt.now': 'Now', 'tt.today': 'Today', 'tt.room': 'Room', 'tt.free': 'No class',
       'tt.nowIs': 'Now: ', 'tt.next': 'Next: ', 'tt.done': 'Classes are over for today', 'tt.weekend': 'No classes today 🎉',
       'tt.days': ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      'sat.title': 'Saturday Classes', 'sat.no': 'Class', 'sat.next': 'Next class', 'sat.today': 'Today', 'sat.now': 'Now', 'sat.done': 'Done',
+      'sat.nextLine': 'Next Saturday class: ', 'sat.todayLine': 'Saturday class today', 'sat.over': 'All Saturday classes are finished 🎉',
+      'sat.showPast': 'Show past classes', 'sat.hidePast': 'Hide past classes',
       'cal.title': 'Class Calendar', 'cal.open': 'Open in Google Calendar ↗', 'cal.add': '+ Add to my Google Calendar', 'cal.ics': 'Download .ics (Apple / Outlook)',
       'cal.subscribe': 'Subscribe on iPhone / Mac',
       'cal.help': 'Adding the calendar keeps it up to date automatically. The .ics file is a one-time copy.',
@@ -47,7 +50,7 @@
       'footer.admin': 'Teacher login', 'err.storage': 'Storage is full.'
     },
     th: {
-      'nav.ann': 'ประกาศ', 'nav.timetable': 'ตารางเรียน', 'nav.calendar': 'ปฏิทิน', 'nav.report': 'แจ้งคุณครู', 'nav.focus': 'จับเวลา', 'nav.teachers': 'คุณครู',
+      'nav.ann': 'ประกาศ', 'nav.timetable': 'ตารางเรียน', 'nav.calendar': 'ปฏิทิน', 'nav.report': 'แจ้งคุณครู', 'nav.focus': 'จับเวลา', 'nav.teachers': 'คุณครู', 'nav.sat': 'เรียนวันเสาร์',
       'hero.eyebrow': 'มัธยมศึกษาปีที่ 1 · English Program', 'hero.title': 'ยินดีต้อนรับสู่พื้นที่การเรียนของคุณ',
       'hero.sub': 'อ่านประกาศของห้อง ดูปฏิทินของห้อง ส่งข้อความลับถึงคุณครู และดูคะแนนได้ในที่เดียว',
       'hero.grades': 'เปิดระบบติดตามคะแนน', 'hero.gradesNote': 'เข้าสู่ระบบด้วยบัญชี Google ของโรงเรียน (bodindechanon.ac.th)',
@@ -61,6 +64,9 @@
       'tt.title': 'ตารางเรียน', 'tt.day': 'วัน/เวลา', 'tt.period': 'คาบที่', 'tt.now': 'ตอนนี้', 'tt.today': 'วันนี้', 'tt.room': 'ห้อง', 'tt.free': 'ไม่มีคาบเรียน',
       'tt.nowIs': 'ตอนนี้: ', 'tt.next': 'ถัดไป: ', 'tt.done': 'วันนี้เรียนครบแล้ว', 'tt.weekend': 'วันนี้ไม่มีเรียน 🎉',
       'tt.days': ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'],
+      'sat.title': 'ตารางเรียนวันเสาร์', 'sat.no': 'ครั้งที่', 'sat.next': 'ครั้งถัดไป', 'sat.today': 'วันนี้', 'sat.now': 'ตอนนี้', 'sat.done': 'เรียนแล้ว',
+      'sat.nextLine': 'เรียนวันเสาร์ครั้งถัดไป: ', 'sat.todayLine': 'วันนี้มีเรียนวันเสาร์', 'sat.over': 'เรียนวันเสาร์ครบทุกครั้งแล้ว 🎉',
+      'sat.showPast': 'ดูครั้งที่เรียนไปแล้ว', 'sat.hidePast': 'ซ่อนครั้งที่เรียนไปแล้ว',
       'cal.title': 'ปฏิทินของห้อง', 'cal.open': 'เปิดใน Google ปฏิทิน ↗', 'cal.add': '+ เพิ่มลงใน Google ปฏิทินของฉัน', 'cal.ics': 'ดาวน์โหลด .ics (Apple / Outlook)',
       'cal.subscribe': 'ติดตามบน iPhone / Mac',
       'cal.help': 'การเพิ่มปฏิทินจะอัปเดตให้อัตโนมัติ ส่วนไฟล์ .ics เป็นสำเนาครั้งเดียว',
@@ -83,7 +89,7 @@
     $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
     $$('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
     $('#langToggle').textContent = lang === 'en' ? 'TH' : 'EN';
-    renderDate(); renderAnnouncements(); renderTimetable(); renderCalendar(); renderGallery(); renderPomo();
+    renderDate(); renderAnnouncements(); renderTimetable(); renderSaturday(); renderCalendar(); renderGallery(); renderPomo();
   }
   $('#langToggle').addEventListener('click', () => { lang = lang === 'en' ? 'th' : 'en'; save('lang', lang); applyLang(); });
 
@@ -290,6 +296,59 @@
     $('#ttNow').textContent = line;
   }
   setInterval(renderTimetable, 60 * 1000);
+
+  // ---------- Saturday classes (read-only, data in js/saturday.js) ----------
+  const SAT = window.BDN_SATURDAY;
+  let satShowPast = false;
+  const bangkokISO = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+  const satPick = (v) => (v && typeof v === 'object' ? (v[lang] || v.th || v.en || '') : (v || ''));
+  function satDate(iso, opts) {
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Date(Date.UTC(y, m - 1, d, 12)).toLocaleDateString(lang === 'th' ? 'th-TH' : 'en-GB', Object.assign({ timeZone: 'UTC' }, opts));
+  }
+  function satTag(key) {
+    const s = (SAT.subjects || {})[key];
+    if (!s) return `<span class="sat-tag">${esc(key)}</span>`;
+    return `<span class="sat-tag" style="--c:${esc(s.color || '#5798d7')}">${esc(satPick(s))}</span>`;
+  }
+  function renderSaturday() {
+    const box = $('#saturday');
+    if (!SAT || !Array.isArray(SAT.sessions) || !SAT.sessions.length) { box.classList.add('hidden'); return; }
+    const today = bangkokISO(); const nowMin = bangkokNow().min;
+    const slots = SAT.slots || []; const lastEnd = slots.length ? toMin(slots[slots.length - 1].end) : 24 * 60;
+    const sessions = SAT.sessions.slice().sort((a, b) => a.date.localeCompare(b.date));
+    // A session is "past" once its last class has ended; the first one that isn't is the next class.
+    const isPast = (s) => s.date < today || (s.date === today && nowMin >= lastEnd);
+    const next = sessions.find((s) => !isPast(s));
+    const pastCount = sessions.filter(isPast).length;
+
+    $('#satSub').textContent = [satPick(SAT.title), satPick(SAT.place)].filter(Boolean).join(' · ');
+
+    $('#satList').innerHTML = sessions.map((s, i) => {
+      const past = isPast(s); const isNext = s === next; const isToday = s.date === today;
+      if (past && !satShowPast) return '';
+      const badge = isToday && !past ? t('sat.today') : isNext ? t('sat.next') : past ? t('sat.done') : '';
+      const rows = slots.map((sl, k) => {
+        const nowHere = isToday && nowMin >= toMin(sl.start) && nowMin < toMin(sl.end);
+        const key = (s.classes || [])[k];
+        let row = `<li class="${nowHere ? 'sat-now' : ''}"><span class="tt-time">${sl.start}–${sl.end}</span>${key ? satTag(key) : ''}` +
+          `${nowHere ? `<span class="tt-badge">${t('sat.now')}</span>` : ''}</li>`;
+        if (k === 0 && SAT.break && slots.length > 1) row += `<li class="sat-break"><span class="tt-time">${SAT.break.start}–${SAT.break.end}</span><span>☕ ${esc(satPick(SAT.break))}</span></li>`;
+        return row;
+      }).join('');
+      return `<li class="sat-day ${past ? 'sat-past' : ''} ${isNext ? 'sat-next' : ''}">
+        <div class="sat-date"><small>${t('sat.no')} ${i + 1}</small><strong>${esc(satDate(s.date, { day: 'numeric', month: 'short', year: '2-digit' }))}</strong>${badge ? `<span class="sat-badge">${badge}</span>` : ''}</div>
+        <ul class="sat-slots">${rows}</ul>${s.note ? `<p class="tiny sat-note">${esc(satPick(s.note))}</p>` : ''}</li>`;
+    }).join('');
+
+    const more = $('#satPastToggle');
+    more.classList.toggle('hidden', !pastCount);
+    more.textContent = (satShowPast ? t('sat.hidePast') : t('sat.showPast')) + (satShowPast ? '' : ` (${pastCount})`);
+    $('#satNext').textContent = !next ? t('sat.over') : next.date === today ? t('sat.todayLine')
+      : t('sat.nextLine') + satDate(next.date, { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+  $('#satPastToggle').addEventListener('click', () => { satShowPast = !satShowPast; renderSaturday(); });
+  setInterval(renderSaturday, 60 * 1000);
 
   // ---------- Class calendar (view + export; the calendar itself is set in js/config.js) ----------
   const CAL_ID = (CONFIG.calendarId || '').trim();
