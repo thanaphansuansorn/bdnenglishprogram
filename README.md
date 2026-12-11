@@ -76,11 +76,22 @@ Note: a public GitHub Pages site can be seen by anyone with the link. Only publi
 Live site: https://thanaphansuansorn.github.io/bdnenglishprogram/
 
 ## Air quality card (ค่าฝุ่น PM2.5)
-The "Air Quality (PM2.5)" card shows the current US AQI, PM2.5 and PM10 for Bang Kruai, Nonthaburi, with a
-colour-coded level and advice for students in English and Thai. It refreshes every 30 minutes and keeps the last
-reading if the data can't be loaded.
-- Default data comes from the free [Open-Meteo Air Quality API](https://open-meteo.com/en/docs/air-quality-api)
-  (no key needed). It is a model estimate for the location, updated hourly, so it can differ a little from station readings.
-- To use IQAir station readings instead, get a free Community API key at https://www.iqair.com/dashboard/api and paste
-  it into `iqairKey` in `js/config.js` (`airQuality`). The key is visible to anyone, so only use a free key.
-- Change the location (`lat`, `lon`, `place`) or the "Details on IQAir" link (`detailsUrl`) in the same place.
+The "Air Quality (PM2.5)" card shows the current US AQI with a colour-coded level and advice for students in
+English and Thai. It refreshes every 30 minutes and keeps the last reading if the data can't be loaded.
+
+**Show the same number as IQAir (recommended).** IQAir's number needs a free IQAir key. The key is kept in the
+announcements Apps Script, so it never appears in the website code.
+1. Sign up at https://www.iqair.com/dashboard/api and create a free **Community** API key.
+2. Open the announcements Apps Script (the Google Sheet → **Extensions → Apps Script**) and paste the latest
+   `apps-script/Code.gs` over the old code. Save.
+3. **Project Settings → Script properties → Add script property**: name `IQAIR_KEY`, value = your key. Save.
+4. **Deploy → Manage deployments → pencil (Edit) → Version: New version → Deploy** (the URL stays the same).
+
+The card then shows the AQI and main pollutant from IQAir's station nearest to Bang Kruai (change `AIR_LAT` /
+`AIR_LON` in `Code.gs` to move it), labelled with the place name IQAir returns.
+The script asks IQAir at most once every 10 minutes, well inside the free plan's limits. The free key expires after
+a year; renew it on the IQAir dashboard and update `IQAIR_KEY`.
+
+**Without a key**, the card uses the free [Open-Meteo Air Quality API](https://open-meteo.com/en/docs/air-quality-api)
+for Bang Kruai (AQI, PM2.5, PM10). It is a model estimate, so it can differ from IQAir's station readings.
+Change the location (`lat`, `lon`, `place`) or the IQAir link (`detailsUrl`) in `js/config.js` → `airQuality`.
