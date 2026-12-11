@@ -448,3 +448,33 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible, .chip:focus-visib
 /* ===== EP logo ===== */
 .brand-logo { height: 40px; width: auto; display: block; flex: none; }
 [data-theme="dark"] .brand-logo { filter: drop-shadow(0 0 1px rgba(255, 255, 255, .85)) drop-shadow(0 0 4px rgba(255, 255, 255, .25)); }
+
+/* ===== Air quality / PM2.5 ===== */
+.dot-teal { background: var(--teal); }
+.air-msg { margin: 0; }
+.air-main { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center;
+  padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  background: color-mix(in srgb, var(--c) 12%, var(--surface)); }
+.air-aqi { width: 92px; height: 92px; border-radius: 50%; background: var(--c); color: #fff; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-shadow: 0 1px 2px rgba(0, 0, 0, .25); flex: none; }
+.air-aqi strong { font-size: 2rem; line-height: 1; }
+.air-aqi small { font-size: .68rem; font-weight: 700; opacity: .95; }
+.air-place { font-size: .8rem; color: var(--muted); }
+.air-level { font-size: 1.2rem; font-weight: 700; color: color-mix(in srgb, var(--c) 60%, var(--text)); }
+.air-advice { margin: 4px 0 0; font-size: .88rem; }
+.air-pm { display: flex; gap: 10px; }
+.air-pm > div { display: flex; flex-direction: column; align-items: center; min-width: 74px; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border); }
+.air-pm span { font-size: .72rem; color: var(--muted); font-weight: 700; }
+.air-pm strong { font-size: 1.3rem; line-height: 1.2; }
+.air-pm small { font-size: .66rem; color: var(--muted); }
+.air-scale { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 10px; }
+.air-scale span { height: 6px; border-radius: 3px; background: var(--c); opacity: .35; }
+.air-scale span.on { opacity: 1; transform: scaleY(1.6); }
+.air-meta { margin: 8px 0 0; }
+@media (max-width: 760px) {
+  .air-main { grid-template-columns: auto 1fr; gap: 12px; }
+  .air-aqi { width: 76px; height: 76px; }
+  .air-aqi strong { font-size: 1.6rem; }
+  .air-pm { grid-column: 1 / -1; }
+  .air-pm > div { flex: 1; }
+}

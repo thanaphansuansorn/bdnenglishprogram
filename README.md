@@ -74,3 +74,13 @@ The site is published from the `main` branch, root folder. Every push to `main` 
 Note: a public GitHub Pages site can be seen by anyone with the link. Only publish photos with consent.
 
 Live site: https://thanaphansuansorn.github.io/bdnenglishprogram/
+
+## Air quality card (ค่าฝุ่น PM2.5)
+The "Air Quality (PM2.5)" card shows the current US AQI, PM2.5 and PM10 for Bang Kruai, Nonthaburi, with a
+colour-coded level and advice for students in English and Thai. It refreshes every 30 minutes and keeps the last
+reading if the data can't be loaded.
+- Default data comes from the free [Open-Meteo Air Quality API](https://open-meteo.com/en/docs/air-quality-api)
+  (no key needed). It is a model estimate for the location, updated hourly, so it can differ a little from station readings.
+- To use IQAir station readings instead, get a free Community API key at https://www.iqair.com/dashboard/api and paste
+  it into `iqairKey` in `js/config.js` (`airQuality`). The key is visible to anyone, so only use a free key.
+- Change the location (`lat`, `lon`, `place`) or the "Details on IQAir" link (`detailsUrl`) in the same place.
