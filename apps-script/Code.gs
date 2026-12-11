@@ -309,8 +309,8 @@ function json_(obj) {
 }
 
 // ---------- Air quality (IQAir) ----------
-// Same city as the IQAir page linked on the site: https://www.iqair.com/th/air-quality/thailand/bangkok/bangkok
-var AIR_CITY = { city: 'Bangkok', state: 'Bangkok', country: 'Thailand' };
+// IQAir's station nearest to Bang Kruai, Nonthaburi (change the coordinates to move it).
+var AIR_LAT = 13.81, AIR_LON = 100.49;
 var AIR_CACHE_KEY = 'air_v1';
 var AIR_CACHE_SECONDS = 600; // at most one IQAir call every 10 minutes (free plan limit is about 500 a day)
 
@@ -321,14 +321,13 @@ function airQuality_() {
   var hit = cache.get(AIR_CACHE_KEY);
   if (hit) return JSON.parse(hit);
   try {
-    var url = 'https://api.airvisual.com/v2/city?city=' + encodeURIComponent(AIR_CITY.city) +
-      '&state=' + encodeURIComponent(AIR_CITY.state) + '&country=' + encodeURIComponent(AIR_CITY.country) +
+    var url = 'https://api.airvisual.com/v2/nearest_city?lat=' + AIR_LAT + '&lon=' + AIR_LON +
       '&key=' + encodeURIComponent(key);
     var res = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
     var d = JSON.parse(res.getContentText());
     var p = d && d.data && d.data.current && d.data.current.pollution;
     if (d.status !== 'success' || !p || typeof p.aqius !== 'number') return { ok: false, error: 'iqair_' + ((d && d.data && d.data.message) || res.getResponseCode()) };
-    var out = { ok: true, aqi: p.aqius, main: p.mainus || '', ts: p.ts, city: d.data.city };
+    var out = { ok: true, aqi: p.aqius, main: p.mainus || '', ts: p.ts, city: d.data.city || '', state: d.data.state || '' };
     cache.put(AIR_CACHE_KEY, JSON.stringify(out), AIR_CACHE_SECONDS);
     return out;
   } catch (err) {

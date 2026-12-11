@@ -454,7 +454,7 @@
   }
 
   // ---------- Air quality / PM2.5 (settings in js/config.js → airQuality) ----------
-  const AIR = Object.assign({ lat: 13.805, lon: 100.472, place: { en: 'Bang Kruai, Nonthaburi', th: 'บางกรวย นนทบุรี' }, iqairPlace: { en: 'Bangkok (IQAir)', th: 'กรุงเทพมหานคร (IQAir)' } }, CONFIG.airQuality || {});
+  const AIR = Object.assign({ lat: 13.805, lon: 100.472, place: { en: 'Bang Kruai, Nonthaburi', th: 'บางกรวย นนทบุรี' }, iqairPlace: { en: 'Bang Kruai area (IQAir)', th: 'พื้นที่บางกรวย (IQAir)' } }, CONFIG.airQuality || {});
   // US AQI bands (same scale IQAir shows)
   const AIR_LEVELS = [
     { max: 50, c: '#3fae49' }, { max: 100, c: '#e8c31c' }, { max: 150, c: '#f08a24' },
@@ -469,7 +469,8 @@
     if (!$('#airBody')) return;
     if (AIR.detailsUrl) $('#airMore').href = AIR.detailsUrl;
     const iq = air && air.src === 'iqair';
-    const place = pick(iq ? AIR.iqairPlace : AIR.place);
+    // With IQAir, name the place IQAir actually measured (its station nearest to Bang Kruai).
+    const place = iq ? (air.city ? air.city + ' (IQAir)' : pick(AIR.iqairPlace)) : pick(AIR.place);
     if (!air || typeof air.aqi !== 'number') {
       $('#airBody').innerHTML = `<p class="air-msg muted">${esc(t(airState === 'fail' || airState === 'stale' ? 'air.fail' : 'air.loading'))}</p>`;
       return;
@@ -508,7 +509,7 @@
       : Promise.resolve(null);
     Promise.all([getJSON(om).then((d) => d.current).catch(() => null), iq]).then(([c, p]) => {
       const next = {};
-      if (p && typeof p.aqi === 'number') { next.aqi = p.aqi; next.main = p.main; next.time = p.ts; next.src = 'iqair'; }
+      if (p && typeof p.aqi === 'number') { next.aqi = p.aqi; next.main = p.main; next.time = p.ts; next.src = 'iqair'; next.city = String(p.city || '').slice(0, 60); }
       else if (c && typeof c.us_aqi === 'number') { next.aqi = Math.round(c.us_aqi); next.time = c.time + ':00+07:00'; next.src = 'open-meteo'; }
       if (typeof next.aqi !== 'number') throw new Error('no data');
       if (c && next.src !== 'iqair') { next.pm25 = c.pm2_5; next.pm10 = c.pm10; }

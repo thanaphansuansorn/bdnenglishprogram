@@ -87,7 +87,8 @@ announcements Apps Script, so it never appears in the website code.
 3. **Project Settings → Script properties → Add script property**: name `IQAIR_KEY`, value = your key. Save.
 4. **Deploy → Manage deployments → pencil (Edit) → Version: New version → Deploy** (the URL stays the same).
 
-The card then shows IQAir's Bangkok AQI and main pollutant, the same city as the IQAir page linked on the card.
+The card then shows the AQI and main pollutant from IQAir's station nearest to Bang Kruai (change `AIR_LAT` /
+`AIR_LON` in `Code.gs` to move it), labelled with the place name IQAir returns.
 The script asks IQAir at most once every 10 minutes, well inside the free plan's limits. The free key expires after
 a year; renew it on the IQAir dashboard and update `IQAIR_KEY`.
 
