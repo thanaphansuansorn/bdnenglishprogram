@@ -12,6 +12,9 @@
  * Reading reports and every change need the passcode, which lives only in Script properties
  * (never in the public website code).
  *
+ * Optional: to show IQAir's own air quality number on the site, add the Script property
+ * IQAIR_KEY = <your free IQAir Community API key>. The key stays here, never in the website code.
+ *
  * After changing this file: Deploy → Manage deployments → pencil (Edit) → Version: New version → Deploy.
  * That keeps the same /exec URL.
  */
@@ -51,6 +54,7 @@ function setup() {
 function doGet(e) {
   var action = (e && e.parameter && e.parameter.action) || 'list';
   if (action === 'list') return json_({ ok: true, items: listCached_() });
+  if (action === 'air') return json_(airQuality_());
   return json_({ ok: false, error: 'unknown_action' });
 }
 
@@ -302,4 +306,32 @@ function toIsoDate_(v) {
 }
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// ---------- Air quality (IQAir) ----------
+// Same city as the IQAir page linked on the site: https://www.iqair.com/th/air-quality/thailand/bangkok/bangkok
+var AIR_CITY = { city: 'Bangkok', state: 'Bangkok', country: 'Thailand' };
+var AIR_CACHE_KEY = 'air_v1';
+var AIR_CACHE_SECONDS = 600; // at most one IQAir call every 10 minutes (free plan limit is about 500 a day)
+
+function airQuality_() {
+  var key = PropertiesService.getScriptProperties().getProperty('IQAIR_KEY');
+  if (!key) return { ok: false, error: 'no_key' };
+  var cache = CacheService.getScriptCache();
+  var hit = cache.get(AIR_CACHE_KEY);
+  if (hit) return JSON.parse(hit);
+  try {
+    var url = 'https://api.airvisual.com/v2/city?city=' + encodeURIComponent(AIR_CITY.city) +
+      '&state=' + encodeURIComponent(AIR_CITY.state) + '&country=' + encodeURIComponent(AIR_CITY.country) +
+      '&key=' + encodeURIComponent(key);
+    var res = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+    var d = JSON.parse(res.getContentText());
+    var p = d && d.data && d.data.current && d.data.current.pollution;
+    if (d.status !== 'success' || !p || typeof p.aqius !== 'number') return { ok: false, error: 'iqair_' + ((d && d.data && d.data.message) || res.getResponseCode()) };
+    var out = { ok: true, aqi: p.aqius, main: p.mainus || '', ts: p.ts, city: d.data.city };
+    cache.put(AIR_CACHE_KEY, JSON.stringify(out), AIR_CACHE_SECONDS);
+    return out;
+  } catch (err) {
+    return { ok: false, error: 'iqair_fetch' };
+  }
 }

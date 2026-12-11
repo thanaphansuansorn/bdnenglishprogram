@@ -53,7 +53,7 @@
       'air.title': 'Air Quality (PM2.5)', 'air.refresh': 'Refresh', 'air.more': 'Details on IQAir ↗', 'nav.air': 'PM2.5',
       'air.loading': 'Loading air quality…', 'air.fail': 'Could not load air quality right now. Please try again later.',
       'air.stale': 'Could not update. Showing the last reading.', 'air.updated': 'Updated', 'air.src': 'Source',
-      'air.srcOM': 'Open-Meteo (model estimate)', 'air.srcIQ': 'IQAir (nearest station)', 'air.aqi': 'US AQI', 'air.pm25': 'PM2.5', 'air.pm10': 'PM10',
+      'air.srcOM': 'Open-Meteo (model estimate)', 'air.srcIQ': 'IQAir', 'air.main': 'Main pollutant', 'air.aqi': 'US AQI', 'air.pm25': 'PM2.5', 'air.pm10': 'PM10',
       'air.l1': 'Good', 'air.l2': 'Moderate', 'air.l3': 'Unhealthy for sensitive groups', 'air.l4': 'Unhealthy', 'air.l5': 'Very unhealthy', 'air.l6': 'Hazardous',
       'air.a1': 'Great day for outdoor activities.',
       'air.a2': 'OK for most people. If you have asthma or allergies, take it easy outdoors.',
@@ -97,7 +97,7 @@
       'air.title': 'ค่าฝุ่น PM2.5', 'air.refresh': 'รีเฟรช', 'air.more': 'ดูรายละเอียดที่ IQAir ↗', 'nav.air': 'ค่าฝุ่น',
       'air.loading': 'กำลังโหลดค่าฝุ่น…', 'air.fail': 'โหลดค่าฝุ่นไม่ได้ในตอนนี้ ลองใหม่ภายหลัง',
       'air.stale': 'อัปเดตไม่ได้ กำลังแสดงค่าล่าสุดที่บันทึกไว้', 'air.updated': 'อัปเดตเมื่อ', 'air.src': 'ที่มา',
-      'air.srcOM': 'Open-Meteo (ค่าประมาณจากแบบจำลอง)', 'air.srcIQ': 'IQAir (สถานีที่ใกล้ที่สุด)', 'air.aqi': 'US AQI', 'air.pm25': 'PM2.5', 'air.pm10': 'PM10',
+      'air.srcOM': 'Open-Meteo (ค่าประมาณจากแบบจำลอง)', 'air.srcIQ': 'IQAir', 'air.main': 'มลพิษหลัก', 'air.aqi': 'US AQI', 'air.pm25': 'PM2.5', 'air.pm10': 'PM10',
       'air.l1': 'ดี', 'air.l2': 'ปานกลาง', 'air.l3': 'มีผลต่อกลุ่มเสี่ยง', 'air.l4': 'มีผลต่อสุขภาพ', 'air.l5': 'มีผลต่อสุขภาพมาก', 'air.l6': 'อันตราย',
       'air.a1': 'อากาศดี ทำกิจกรรมกลางแจ้งได้ตามปกติ',
       'air.a2': 'คนทั่วไปทำกิจกรรมได้ตามปกติ ถ้าเป็นภูมิแพ้หรือหอบหืด ควรลดกิจกรรมกลางแจ้ง',
@@ -454,20 +454,22 @@
   }
 
   // ---------- Air quality / PM2.5 (settings in js/config.js → airQuality) ----------
-  const AIR = Object.assign({ lat: 13.805, lon: 100.472, place: { en: 'Bang Kruai, Nonthaburi', th: 'บางกรวย นนทบุรี' }, iqairKey: '' }, CONFIG.airQuality || {});
+  const AIR = Object.assign({ lat: 13.805, lon: 100.472, place: { en: 'Bang Kruai, Nonthaburi', th: 'บางกรวย นนทบุรี' }, iqairPlace: { en: 'Bangkok (IQAir)', th: 'กรุงเทพมหานคร (IQAir)' } }, CONFIG.airQuality || {});
   // US AQI bands (same scale IQAir shows)
   const AIR_LEVELS = [
     { max: 50, c: '#3fae49' }, { max: 100, c: '#e8c31c' }, { max: 150, c: '#f08a24' },
     { max: 200, c: '#e0453a' }, { max: 300, c: '#8f3f97' }, { max: Infinity, c: '#7e0023' }
   ];
+  const AIR_MAIN = { p2: 'PM2.5', p1: 'PM10', o3: 'O₃', n2: 'NO₂', s2: 'SO₂', co: 'CO' };
   const airLevel = (aqi) => AIR_LEVELS.findIndex((l) => aqi <= l.max);
-  let air = load('airCache', null);   // { aqi, pm25, pm10, time, src }
+  let air = load('airCache', null);   // { aqi, pm25, pm10, main, time, src }
   let airState = 'loading';           // loading | ok | stale | fail
 
   function renderAir() {
     if (!$('#airBody')) return;
     if (AIR.detailsUrl) $('#airMore').href = AIR.detailsUrl;
-    const place = pick(AIR.place);
+    const iq = air && air.src === 'iqair';
+    const place = pick(iq ? AIR.iqairPlace : AIR.place);
     if (!air || typeof air.aqi !== 'number') {
       $('#airBody').innerHTML = `<p class="air-msg muted">${esc(t(airState === 'fail' || airState === 'stale' ? 'air.fail' : 'air.loading'))}</p>`;
       return;
@@ -484,9 +486,10 @@
           <div class="air-level">${esc(t('air.l' + (i + 1)))}</div>
           <p class="air-advice">${esc(t('air.a' + (i + 1)))}</p>
         </div>
-        <div class="air-pm">
-          <div><span>${esc(t('air.pm25'))}</span><strong>${num(air.pm25)}</strong><small>µg/m³</small></div>
-          <div><span>${esc(t('air.pm10'))}</span><strong>${num(air.pm10)}</strong><small>µg/m³</small></div>
+        <div class="air-pm">${iq
+          ? `<div><span>${esc(t('air.main'))}</span><strong>${esc(AIR_MAIN[air.main] || air.main || '–')}</strong></div>`
+          : `<div><span>${esc(t('air.pm25'))}</span><strong>${num(air.pm25)}</strong><small>µg/m³</small></div>
+          <div><span>${esc(t('air.pm10'))}</span><strong>${num(air.pm10)}</strong><small>µg/m³</small></div>`}
         </div>
       </div>
       <div class="air-scale" aria-hidden="true">${AIR_LEVELS.map((l, k) => `<span style="--c:${l.c}"${k === i ? ' class="on"' : ''}></span>`).join('')}</div>
@@ -499,16 +502,16 @@
     airState = air ? airState : 'loading'; renderAir();
     const om = 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + AIR.lat + '&longitude=' + AIR.lon +
       '&current=us_aqi,pm2_5,pm10&timezone=Asia%2FBangkok';
-    const iq = AIR.iqairKey
-      ? getJSON('https://api.airvisual.com/v2/nearest_city?lat=' + AIR.lat + '&lon=' + AIR.lon + '&key=' + encodeURIComponent(AIR.iqairKey))
-          .then((d) => d.data.current.pollution).catch(() => null)
+    // IQAir's number comes through the announcements Apps Script, which keeps the IQAir key private.
+    const iq = ANN_API
+      ? getJSON(ANN_API + (ANN_API.includes('?') ? '&' : '?') + 'action=air').then((d) => (d && d.ok ? d : null)).catch(() => null)
       : Promise.resolve(null);
     Promise.all([getJSON(om).then((d) => d.current).catch(() => null), iq]).then(([c, p]) => {
       const next = {};
-      if (p && typeof p.aqius === 'number') { next.aqi = p.aqius; next.time = p.ts; next.src = 'iqair'; }
+      if (p && typeof p.aqi === 'number') { next.aqi = p.aqi; next.main = p.main; next.time = p.ts; next.src = 'iqair'; }
       else if (c && typeof c.us_aqi === 'number') { next.aqi = Math.round(c.us_aqi); next.time = c.time + ':00+07:00'; next.src = 'open-meteo'; }
       if (typeof next.aqi !== 'number') throw new Error('no data');
-      if (c) { next.pm25 = c.pm2_5; next.pm10 = c.pm10; if (!next.time) next.time = c.time + ':00+07:00'; }
+      if (c && next.src !== 'iqair') { next.pm25 = c.pm2_5; next.pm10 = c.pm10; }
       air = next; airState = 'ok'; save('airCache', air);
     }).catch(() => { airState = air ? 'stale' : 'fail'; }).finally(renderAir);
   }

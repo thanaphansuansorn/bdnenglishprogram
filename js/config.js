@@ -13,14 +13,13 @@ window.BDN_CONFIG = {
   // Announcements + private messages backend (Google Apps Script web app URL ending in /exec).
   announcementsApi: 'https://script.google.com/macros/s/AKfycbwLwXjZD0WLoVEnLyLLCIpWyPOsXgchnORPsYxd-Dc7k8khxgt3GZWNIyBG7cymE7kfTQ/exec',
 
-  // Air quality (PM2.5) card. Default data: Open-Meteo (free, no key, model estimate for the
-  // coordinates below, updated hourly). Optional: paste a free IQAir/AirVisual Community API key
-  // (https://www.iqair.com/dashboard/api) into iqairKey to use IQAir's nearest-station US AQI instead.
-  // Note: anything in this file is public, so only use a free key you don't mind others seeing.
+  // Air quality (PM2.5) card. To show IQAir's own Bangkok number (the same as the IQAir page), add your free
+  // IQAir key as the Script property IQAIR_KEY in the announcements Apps Script (see README → "Air quality card").
+  // Without it, the card uses Open-Meteo (free, no key, a model estimate for the coordinates below).
   airQuality: {
     lat: 13.8050, lon: 100.4720,                       // Bang Kruai, Nonthaburi
     place: { en: 'Bang Kruai, Nonthaburi', th: 'บางกรวย นนทบุรี' },
-    iqairKey: '',
+    iqairPlace: { en: 'Bangkok (IQAir)', th: 'กรุงเทพมหานคร (IQAir)' },
     detailsUrl: 'https://www.iqair.com/th/air-quality/thailand/bangkok/bangkok'
   }
 };
